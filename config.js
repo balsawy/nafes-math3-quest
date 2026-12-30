@@ -4,7 +4,7 @@
 window.APP_CONFIG = {
   // Paste your Apps Script Web App URL here (ends with /exec).
   // Leave it empty ("") to run in DEMO mode: data is saved only in this browser.
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbzLcqQ_ggm1XFqOzoyNbCufU5U5_FK1o61owDIZxhTB0A_yW-dbU53gyqBxThjG_iEc0w/exec",
 
   // Texts shown on the login screen
   SCHOOL_NAME: "Andalus Schools – Taif",
