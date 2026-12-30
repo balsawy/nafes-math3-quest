@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#2b1d6b">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Nafes Math Quest</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24124d;--paper:#fffaf0;--edge:#5a3a12;--gold:#ffc83d;--good:#22b866;--bad:#ef4b4b;--mid:#ffb020;--sky1:#3d2a96;--sky2:#7b5cff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink)}
+body{background:radial-gradient(1200px 600px at 70% -10%,#9b83ff 0,transparent 60%),linear-gradient(180deg,var(--sky1),var(--sky2) 55%,#ffb38a 100%);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+.stars-bg{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(2px 2px at 80% 20%,#fff9,transparent),radial-gradient(1.5px 1.5px at 50% 10%,#fff7,transparent),radial-gradient(2px 2px at 10% 70%,#fff5,transparent),radial-gradient(1.5px 1.5px at 90% 60%,#fff6,transparent);z-index:0}
+.hills{position:fixed;left:0;right:0;bottom:0;height:22vh;pointer-events:none;z-index:0;background:radial-gradient(60% 120% at 20% 100%,#3fbf6f 0 60%,transparent 61%),radial-gradient(70% 140% at 85% 100%,#2fa35d 0 60%,transparent 61%)}
+.screen{display:none;position:relative;z-index:1;min-height:100vh;padding:18px 14px 40px}
+.screen.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border:5px solid var(--edge);border-radius:26px;box-shadow:0 10px 0 #0004,inset 0 0 0 3px #f3d9a6;padding:22px}
+.center{max-width:460px;margin:4vh auto 0}
+h1{margin:0;line-height:1;font-size:2.4rem}
+h1 .a{color:#6b3cff;display:block}h1 .b{color:#ff6a2b;display:block;font-size:1.6rem}
+.brand{display:flex;gap:10px;align-items:center;font-size:.9rem;font-weight:700;color:#7a5a2a;margin-bottom:10px}
+.brand .owl{font-size:2.6rem;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.tabs{display:flex;background:#f0dcb4;border-radius:18px;padding:5px;margin:16px 0}
+.tabs button{flex:1;border:0;background:transparent;font:inherit;font-weight:800;padding:9px;border-radius:14px;color:#7a5a2a;cursor:pointer}
+.tabs button.on{background:#fff;color:#6b3cff;box-shadow:0 2px 0 #0002}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:.95rem}
+input,select{width:100%;font:inherit;font-size:1.05rem;padding:11px 14px;border-radius:16px;border:3px solid #e9c98d;background:#fffdf7;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:#8c6bff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;font:inherit;font-weight:800;font-size:1.1rem;padding:12px 20px;border-radius:18px;cursor:pointer;color:#fff;background:linear-gradient(#8f6bff,#5b34e0);box-shadow:0 5px 0 #33188f;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #33188f}
+.btn.big{width:100%;margin-top:16px;font-size:1.25rem}
+.btn.orange{background:linear-gradient(#ffab4a,#ff7a1a);box-shadow:0 5px 0 #b44c00}
+.btn.green{background:linear-gradient(#45d987,#1ea65a);box-shadow:0 5px 0 #0f6b39}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 4px 0 #0002;border:3px solid #e9c98d}
+.btn.sm{font-size:.95rem;padding:8px 14px;border-radius:14px}
+.link{background:none;border:0;font:inherit;color:#7a5a2a;text-decoration:underline;cursor:pointer;margin-top:12px;display:block;width:100%}
+.msg{min-height:1.4em;margin-top:8px;font-weight:700;color:var(--bad);text-align:center}
+.demo{background:#fff3c4;border:2px dashed #e0a800;color:#7a5400;border-radius:12px;padding:6px 10px;font-size:.85rem;text-align:center;margin-top:10px}
+/* top bar */
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:980px;margin:0 auto 14px}
+.pill{background:#fffaf0;border:3px solid var(--edge);border-radius:999px;padding:4px 12px;font-weight:800;display:flex;align-items:center;gap:6px;box-shadow:0 3px 0 #0003}
+.who{flex:1;min-width:150px;color:#fff;font-weight:800;font-size:1.1rem;text-shadow:0 2px 0 #0004}
+.who small{display:block;font-weight:600;opacity:.85;font-size:.85rem}
+.icon-btn{width:46px;height:46px;border-radius:14px;border:3px solid var(--edge);background:#fffaf0;font-size:1.3rem;cursor:pointer;box-shadow:0 3px 0 #0003}
+/* map */
+.worlds{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.world{border-radius:26px;border:5px solid var(--edge);background:var(--paper);overflow:hidden;box-shadow:0 8px 0 #0004}
+.world .head{padding:12px 16px;color:#fff;display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;text-shadow:0 2px 0 #0003}
+.world .head span{font-size:2rem}
+.world .head small{display:block;font-size:.8rem;font-weight:600;opacity:.9}
+.levels{padding:12px;display:grid;gap:10px}
+.level{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:#fff;border:3px solid #efd7a8;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;transition:transform .1s}
+.level:hover{transform:translateY(-2px)}
+.level .num{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:1.1rem;box-shadow:inset 0 -4px 0 #0003}
+.level .t{flex:1;font-weight:700;line-height:1.15}
+.level .s{font-size:1.05rem;letter-spacing:1px;white-space:nowrap}
+.level.locked{opacity:.55;cursor:not-allowed;filter:grayscale(.6)}
+.level.locked .num{background:#9a8f80!important}
+.dock{max-width:980px;margin:18px auto 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+/* quiz */
+.qwrap{max-width:760px;margin:0 auto}
+.qtop{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.prog{flex:1;min-width:140px;height:20px;background:#fff6;border-radius:99px;border:3px solid var(--edge);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd34d,#ff8a3d);transition:width .4s}
+.coach{display:flex;gap:10px;align-items:flex-end;margin-bottom:10px}
+.coach .owl{font-size:3.2rem;line-height:1;animation:bob 2.4s ease-in-out infinite}
+.bubble{background:#fff;border:3px solid var(--edge);border-radius:18px 18px 18px 4px;padding:8px 14px;font-weight:700;max-width:520px}
+.qtext{font-size:1.45rem;font-weight:800;line-height:1.3;margin:4px 0 10px}
+.qtag{display:inline-block;font-size:.85rem;font-weight:800;color:#fff;border-radius:99px;padding:2px 12px;margin-bottom:6px}
+.visual{display:flex;justify-content:center;margin:8px 0 14px}
+.seq{font-size:2.1rem;letter-spacing:4px;text-align:center;line-height:1.5}
+.seq b{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border:3px dashed #8c6bff;border-radius:12px;color:#8c6bff;font-size:.8em;vertical-align:middle}
+.seq .big{font-size:1.3em}.seq .sm{font-size:.6em}
+.steps{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.steps>div{background:#fff;border:3px solid #efd7a8;border-radius:16px;padding:6px 12px;text-align:center;font-size:1.4rem;min-width:90px}
+.steps i{display:block;font-style:normal;font-size:.85rem;font-weight:800;color:#7a5a2a}
+.steps b{font-size:1.6rem;color:#8c6bff}
+.money{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.note{display:inline-grid;place-items:center;width:92px;height:48px;border-radius:8px;font-weight:800;font-size:1.2rem;color:#fff;border:3px solid #0003;box-shadow:0 3px 0 #0003;position:relative}
+.note::after{content:"SAR";position:absolute;bottom:1px;right:6px;font-size:.6rem;opacity:.8}
+.n500{background:#2c7a4b}.n100{background:#c0392b}.n50{background:#6a3fa0}.n10{background:#8b5a2b}.n5{background:#1f8a8a}
+.coin{display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#d9a520);border:3px solid #a87a00;font-weight:800}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.choice{font:inherit;font-weight:800;font-size:1.2rem;padding:14px;border-radius:18px;border:3px solid #e9c98d;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #0002;text-align:center;transition:transform .08s}
+.choice:hover:not(:disabled){transform:translateY(-2px);border-color:#8c6bff}
+.choice.ok{background:#d8ffe8;border-color:var(--good);animation:yay .4s}
+.choice.no{background:#ffe1e1;border-color:var(--bad);animation:shake .35s}
+.choice:disabled{cursor:default}
+@keyframes yay{50%{transform:scale(1.05)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tools{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.feedback{margin-top:12px;border-radius:16px;padding:10px 14px;font-weight:700;display:none}
+.feedback.ok{display:block;background:#e5fff0;border:3px solid var(--good)}
+.feedback.no{display:block;background:#fff0f0;border:3px solid var(--bad)}
+.hintbox{display:none;margin-top:10px;background:#fff8d6;border:3px dashed #e0a800;border-radius:16px;padding:8px 14px;font-weight:700}
+/* result */
+.result{text-align:center}
+.bigstars{font-size:3.4rem;letter-spacing:6px;margin:6px 0}
+.bigstars .off{filter:grayscale(1);opacity:.35}
+.score{font-size:2.6rem;font-weight:800;color:#6b3cff}
+.gains{display:flex;gap:10px;justify-content:center;margin:10px 0 16px;flex-wrap:wrap}
+.review{text-align:left;margin-top:14px;display:none}
+.review div{border-radius:14px;padding:8px 12px;margin:6px 0;border:2px solid #efd7a8;background:#fff}
+.review .w{border-color:var(--bad)}
+/* modal */
+.modal{position:fixed;inset:0;background:#120a33aa;display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+.modal.on{display:flex}
+.modal .card{width:100%;max-width:480px;max-height:90vh;overflow:auto}
+.rank{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:#fff;border:2px solid #efd7a8;margin:8px 0;font-weight:700}
+.rank b{width:34px;font-size:1.4rem;text-align:center}
+.rank span{flex:1}
+/* teacher */
+.twrap{max-width:1200px;margin:0 auto}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--paper);border:4px solid var(--edge);border-radius:20px;padding:12px;text-align:center;box-shadow:0 5px 0 #0003}
+.kpi b{display:block;font-size:2rem;color:#6b3cff}
+.tablebox{overflow:auto;background:#fff;border:4px solid var(--edge);border-radius:20px;box-shadow:0 5px 0 #0003}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:7px 8px;border-bottom:1px solid #eee;text-align:center;white-space:nowrap}
+th{background:#f6ead0;position:sticky;top:0;z-index:1}
+td.name,th.name{text-align:left;position:sticky;left:0;background:#fff;z-index:2}
+th.name{background:#f6ead0;z-index:3}
+.c-g{background:#c9f5d9}.c-y{background:#fff0b3}.c-r{background:#ffd2d2}.c-n{color:#bbb}
+.objbars{display:grid;gap:6px;margin:14px 0}
+.objbar{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #efd7a8;border-radius:12px;padding:6px 10px;font-weight:700;font-size:.9rem}
+.objbar .lab{width:260px;flex:none}
+.objbar .track{flex:1;height:14px;background:#eee;border-radius:99px;overflow:hidden}
+.objbar .track i{display:block;height:100%}
+.objbar .pc{width:48px;text-align:right}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:#fff;margin:6px 0}
+.legend span{padding:2px 10px;border-radius:99px;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#24124d;color:#fff;padding:10px 18px;border-radius:14px;font-weight:700;z-index:99;display:none}
+.confetti{position:fixed;top:-40px;font-size:1.8rem;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.loading{opacity:.6;pointer-events:none}
+.fs{position:fixed;left:12px;bottom:12px;z-index:5}
+@media(max-width:560px){h1{font-size:2rem}.qtext{font-size:1.2rem}.objbar .lab{width:140px}.seq{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<div class="stars-bg"></div><div class="hills"></div>
+
+<!-- LOGIN -->
+<section class="screen on" id="s-login">
+  <div class="card center">
+    <div class="brand"><span class="owl">🦉</span><div><div id="t-dept"></div><div id="t-school"></div></div></div>
+    <h1><span class="a" id="t-title"></span><span class="b" id="t-sub"></span></h1>
+    <div class="tabs"><button class="on" data-tab="in">I have an account</button><button data-tab="new">New student</button></div>
+    <form id="f-login" autocomplete="off">
+      <label for="l-name">Your name</label>
+      <input id="l-name" maxlength="40" placeholder="e.g. Omar Khalid" required>
+      <div id="cls-row" style="display:none"><label for="l-cls">Your class</label><select id="l-cls"></select></div>
+      <label for="l-pass">Password</label>
+      <input id="l-pass" type="password" maxlength="30" placeholder="Your secret password" required>
+      <div id="pass2-row" style="display:none"><label for="l-pass2">Type the password again</label><input id="l-pass2" type="password" maxlength="30"></div>
+      <button class="btn big" id="b-go" type="submit">Let's go! 🚀</button>
+      <div class="msg" id="m-login"></div>
+    </form>
+    <button class="link" id="b-teacher">Teacher login</button>
+    <div class="demo" id="demo-note" style="display:none">Demo mode: progress is saved on this device only.</div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="screen" id="s-map">
+  <div class="bar">
+    <div class="who"><span id="u-name"></span><small id="u-cls"></small></div>
+    <div class="pill">⭐ <span id="u-stars">0</span></div>
+    <div class="pill">⚡ <span id="u-xp">0</span> XP</div>
+    <div class="pill">🪙 <span id="u-coins">0</span></div>
+    <button class="icon-btn snd" title="Sound">🔊</button>
+    <button class="icon-btn" id="b-logout" title="Log out">🚪</button>
+  </div>
+  <div class="worlds" id="worlds"></div>
+  <div class="dock">
+    <button class="btn orange" id="b-top">🏆 Top 5</button>
+    <button class="btn green" id="b-mist">🔁 My mistakes (<span id="u-mist">0</span>)</button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="screen" id="s-quiz">
+  <div class="qwrap">
+    <div class="qtop">
+      <button class="icon-btn" id="b-quit" title="Back to map">🏠</button>
+      <div class="prog"><i id="q-prog"></i></div>
+      <div class="pill"><span id="q-count">1 / 5</span></div>
+      <div class="pill">🔥 <span id="q-streak">0</span></div>
+      <button class="icon-btn snd" title="Sound">🔊</button>
+    </div>
+    <div class="coach"><span class="owl">🦉</span><div class="bubble" id="q-coach">You can do it!</div></div>
+    <div class="card">
+      <span class="qtag" id="q-tag"></span>
+      <div class="qtext" id="q-text"></div>
+      <div class="visual" id="q-vis"></div>
+      <div class="choices" id="q-choices"></div>
+      <div class="hintbox" id="q-hint"></div>
+      <div class="feedback" id="q-fb"></div>
+      <div class="tools">
+        <button class="btn ghost sm" id="b-read">🔈 Read to me</button>
+        <button class="btn ghost sm" id="b-hint">💡 Hint</button>
+        <span style="flex:1"></span>
+        <button class="btn sm" id="b-next" style="display:none">Next ➜</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section class="screen" id="s-result">
+  <div class="card center result">
+    <div style="font-size:3rem" id="r-face">🦉</div>
+    <h2 style="margin:0" id="r-title">Amazing!</h2>
+    <div class="bigstars" id="r-stars"></div>
+    <div class="score" id="r-score"></div>
+    <div class="gains"><div class="pill">⚡ +<span id="r-xp">0</span> XP</div><div class="pill">🪙 +<span id="r-coins">0</span></div></div>
+    <div class="msg" id="r-msg"></div>
+    <button class="btn green big" id="b-again">🔁 Try again</button>
+    <button class="btn big" id="b-map">🗺️ Back to map</button>
+    <button class="link" id="b-rev">Review my answers</button>
+    <div class="review" id="r-review"></div>
+  </div>
+</section>
+
+<!-- TEACHER -->
+<section class="screen" id="s-teacher">
+  <div class="twrap">
+    <div class="bar">
+      <div class="who">👩‍🏫 Teacher dashboard<small>Mastery of each Nafes objective</small></div>
+      <select id="t-cls" style="width:auto"></select>
+      <button class="btn sm ghost" id="b-trefresh">🔄 Refresh</button>
+      <button class="btn sm ghost" id="b-csv">⬇️ CSV</button>
+      <a class="btn sm ghost" id="b-sheet" target="_blank" rel="noopener" style="text-decoration:none;display:none">📊 Google Sheet</a>
+      <button class="btn sm orange" id="b-texit">🚪 Exit</button>
+    </div>
+    <div class="tgrid" id="t-kpis"></div>
+    <div class="legend"><span class="c-g">80%+ mastered</span><span class="c-y">50–79% partly</span><span class="c-r">below 50%</span><span style="background:#fff">– not tried</span></div>
+    <div class="card" style="padding:14px"><b>Objectives (share of students with 80%+)</b><div class="objbars" id="t-bars"></div></div>
+    <div style="height:14px"></div>
+    <div class="tablebox"><table id="t-table"></table></div>
+  </div>
+</section>
+
+<!-- MODALS -->
+<div class="modal" id="mod-top"><div class="card"><h2 style="margin-top:0">🏆 Top 5</h2><div id="top-list">Loading…</div><button class="btn big" data-close>Close</button></div></div>
+<div class="modal" id="mod-teacher"><div class="card"><h2 style="margin-top:0">👩‍🏫 Teacher login</h2><form id="f-teacher"><label for="t-pass">Teacher password</label><input id="t-pass" type="password" required><button class="btn big" type="submit">Open dashboard</button><div class="msg" id="m-teacher"></div></form><button class="link" data-close>Cancel</button></div></div>
+<div class="modal" id="mod-reset"><div class="card"><h2 style="margin-top:0">🔑 New password</h2><p id="reset-who"></p><form id="f-reset"><label for="reset-pass">New password for the student</label><input id="reset-pass" required minlength="4" maxlength="30"><button class="btn big" type="submit">Save</button><div class="msg" id="m-reset"></div></form><button class="link" data-close>Cancel</button></div></div>
+
+<button class="icon-btn fs" id="b-fs" title="Full screen">⛶</button>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="questions.js"></script>
+<script>
+(function(){
+"use strict";
+const CFG = window.APP_CONFIG || {};
+const DATA = window.QUEST_DATA;
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const OBJ = {}; DATA.objectives.forEach(o => OBJ[o.id] = o);
+const WORLD = {}; DATA.worlds.forEach(w => WORLD[w.id] = w);
+const QBYID = {}; Object.keys(DATA.questions).forEach(k => DATA.questions[k].forEach(q => { q.obj = k; QBYID[q.id] = q; }));
+const DEMO = !CFG.API_URL;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- texts ---------- */
+$("#t-dept").textContent = CFG.DEPARTMENT || "";
+$("#t-school").textContent = CFG.SCHOOL_NAME || "";
+$("#t-title").textContent = CFG.APP_TITLE || "Nafes Math Quest";
+$("#t-sub").textContent = CFG.APP_SUBTITLE || "";
+document.title = (CFG.APP_TITLE || "Nafes Math Quest") + " – " + (CFG.APP_SUBTITLE || "");
+(CFG.CLASSES || []).forEach(c => { const o = document.createElement("option"); o.textContent = c; $("#l-cls").appendChild(o); });
+if (DEMO) $("#demo-note").style.display = "block";
+
+/* ---------- grading (same rules as Code.gs) ---------- */
+function grade(obj, answers, mistakes){
+  let ids;
+  if (obj === "REVIEW") ids = Object.keys(answers).filter(id => mistakes.indexOf(id) > -1 && QBYID[id]);
+  else { if (!DATA.questions[obj]) throw new Error("Unknown level"); ids = DATA.questions[obj].map(q => q.id); }
+  if (!ids.length) throw new Error("No answers");
+  let correct = 0; const wrong = [], right = [];
+  ids.forEach(id => { if (Number(answers[id]) === QBYID[id].a) { correct++; right.push(id); } else wrong.push(id); });
+  const total = ids.length, pct = Math.round(correct * 100 / total);
+  const review = obj === "REVIEW";
+  const stars = review ? 0 : (pct === 100 ? 3 : pct >= 80 ? 2 : pct >= 60 ? 1 : 0);
+  const xp = correct * (review ? 5 : 10);
+  const coins = correct * (review ? 2 : 5) + (stars === 3 ? 10 : 0);
+  return { correct, total, pct, stars, xp, coins, wrong, right };
+}
+
+/* ---------- demo backend (localStorage) ---------- */
+const DB_KEY = "nmq_demo_db";
+function dbLoad(){ try { return JSON.parse(localStorage.getItem(DB_KEY)) || { students: {}, attempts: [] }; } catch(e){ return { students: {}, attempts: [] }; } }
+function dbSave(db){ try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch(e){} }
+async function sha(s){
+  if (window.crypto && crypto.subtle) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join(""); }
+  let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return "x" + h;
+}
+const keyOf = n => String(n || "").trim().replace(/\s+/g, " ").toLowerCase();
+function profileOf(st){ const best = st.best || {}; let stars = 0; Object.keys(best).forEach(k => stars += best[k].stars || 0); return { name: st.name, cls: st.cls, xp: st.xp, coins: st.coins, stars, best, mistakes: st.mistakes || [] }; }
+const local = {
+  async register(d){ const db = dbLoad(), k = keyOf(d.name); if (!k || k.length < 2) throw new Error("Please write your full name."); if (db.students[k]) throw new Error("This name already has an account. Choose 'I have an account'."); const salt = Math.random().toString(36).slice(2); db.students[k] = { name: d.name.trim().replace(/\s+/g, " "), cls: d.cls, salt, hash: await sha(salt + d.pass), xp: 0, coins: 0, best: {}, mistakes: [] }; dbSave(db); return { token: "demo:" + k, profile: profileOf(db.students[k]) }; },
+  async login(d){ const db = dbLoad(), st = db.students[keyOf(d.name)]; if (!st || st.hash !== await sha(st.salt + d.pass)) throw new Error("Name or password is wrong."); return { token: "demo:" + keyOf(d.name), profile: profileOf(st) }; },
+  async submit(d){ const db = dbLoad(), k = String(d.token).slice(5), st = db.students[k]; if (!st) throw new Error("Please log in again."); const r = grade(d.obj, d.answers, st.mistakes || []); applyResult(st, d.obj, r); db.attempts.push({ t: Date.now(), k, obj: d.obj, c: r.correct, n: r.total }); dbSave(db); return { result: r, profile: profileOf(st) }; },
+  async leaderboard(){ const db = dbLoad(); return { top: Object.values(db.students).map(profileOf).sort((a, b) => b.xp - a.xp).slice(0, 5) }; },
+  async teacherLogin(d){ if (d.pass !== (CFG.DEMO_TEACHER_PASSWORD || "1234")) throw new Error("Wrong password."); return { token: "demo-teacher" }; },
+  async teacherData(){ const db = dbLoad(); return { students: Object.values(db.students).map(st => Object.assign(profileOf(st), { attempts: db.attempts.filter(a => a.k === keyOf(st.name)).length })), sheetUrl: "" }; },
+  async resetPassword(d){ const db = dbLoad(), st = db.students[keyOf(d.name)]; if (!st) throw new Error("Student not found."); st.salt = Math.random().toString(36).slice(2); st.hash = await sha(st.salt + d.newPass); dbSave(db); return {}; }
+};
+function applyResult(st, obj, r){
+  st.xp = (st.xp || 0) + r.xp; st.coins = (st.coins || 0) + r.coins;
+  const m = new Set(st.mistakes || []); r.wrong.forEach(id => m.add(id)); r.right.forEach(id => m.delete(id)); st.mistakes = Array.from(m);
+  if (obj !== "REVIEW") { st.best = st.best || {}; const b = st.best[obj] || { stars: 0, pct: 0 }; st.best[obj] = { stars: Math.max(b.stars, r.stars), pct: Math.max(b.pct, r.pct) }; }
+}
+
+/* ---------- real backend (Apps Script) ---------- */
+async function remote(action, data){
+  const res = await fetch(CFG.API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action }, data)) });
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error || "Server error");
+  return j;
+}
+const api = (action, data) => DEMO ? local[action](data || {}) : remote(action, data || {});
+
+/* ---------- session ---------- */
+const S = { token: null, profile: null, sound: true, tToken: null };
+try { S.sound = localStorage.getItem("nmq_sound") !== "0"; } catch(e){}
+function saveSession(){ try { sessionStorage.setItem("nmq_s", JSON.stringify({ token: S.token, profile: S.profile })); } catch(e){} }
+function show(id){ $$(".screen").forEach(s => s.classList.remove("on")); $(id).classList.add("on"); window.scrollTo(0, 0); }
+function toast(t){ const el = $("#toast"); el.textContent = t; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = "none", 2600); }
+
+/* ---------- sound ---------- */
+let AC = null;
+function beep(notes){ if (!S.sound) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); let t = AC.currentTime; notes.forEach(([f, d, type]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || "triangle"; o.frequency.value = f; g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d); t += d * .8; }); } catch(e){} }
+const SND = { ok: () => beep([[660, .12], [990, .2]]), no: () => beep([[220, .25, "sawtooth"]]), win: () => beep([[523, .15], [659, .15], [784, .15], [1047, .35]]), tap: () => beep([[500, .05]]) };
+function syncSound(){ $$(".snd").forEach(b => b.textContent = S.sound ? "🔊" : "🔇"); }
+$$(".snd").forEach(b => b.onclick = () => { S.sound = !S.sound; try { localStorage.setItem("nmq_sound", S.sound ? "1" : "0"); } catch(e){} syncSound(); if (!S.sound && window.speechSynthesis) speechSynthesis.cancel(); });
+syncSound();
+function speak(t){ if (!window.speechSynthesis) { toast("Read aloud is not supported on this device."); return; } speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/[◻?]/g, " blank ").replace(/−/g, " minus ").replace(/×/g, " times ")); u.lang = "en-US"; u.rate = .9; speechSynthesis.speak(u); }
+
+/* ---------- login ---------- */
+let mode = "in";
+$$(".tabs button").forEach(b => b.onclick = () => { mode = b.dataset.tab; $$(".tabs button").forEach(x => x.classList.toggle("on", x === b)); $("#cls-row").style.display = $("#pass2-row").style.display = mode === "new" ? "block" : "none"; $("#m-login").textContent = ""; });
+$("#f-login").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("#l-name").value.trim(), pass = $("#l-pass").value;
+  const msg = $("#m-login"); msg.textContent = "";
+  if (name.length < 2) return msg.textContent = "Please write your name.";
+  if (pass.length < 4) return msg.textContent = "Password must be at least 4 letters or numbers.";
+  if (mode === "new" && pass !== $("#l-pass2").value) return msg.textContent = "The two passwords are not the same.";
+  const f = $("#f-login"); f.classList.add("loading");
+  try {
+    const r = await api(mode === "new" ? "register" : "login", { name, pass, cls: $("#l-cls").value });
+    S.token = r.token; S.profile = r.profile; saveSession(); SND.win(); openMap();
+    $("#l-pass").value = $("#l-pass2").value = "";
+  } catch(err){ msg.textContent = err.message; SND.no(); }
+  f.classList.remove("loading");
+};
+$("#b-logout").onclick = () => { S.token = S.profile = null; try { sessionStorage.removeItem("nmq_s"); } catch(e){} show("#s-login"); };
+
+/* ---------- map ---------- */
+function isOpen(obj){
+  if (CFG.LOCK_LEVELS === false) return true;
+  const list = DATA.objectives.filter(o => o.world === OBJ[obj].world), i = list.findIndex(o => o.id === obj);
+  if (i <= 0) return true;
+  const b = S.profile.best[list[i - 1].id]; return !!(b && b.stars >= 1);
+}
+function starStr(n){ return "⭐".repeat(n) + "☆".repeat(3 - n); }
+function openMap(){
+  const p = S.profile;
+  $("#u-name").textContent = "Hi, " + p.name + "!";
+  $("#u-cls").textContent = p.cls ? "Class " + p.cls : "";
+  $("#u-stars").textContent = p.stars; $("#u-xp").textContent = p.xp; $("#u-coins").textContent = p.coins;
+  $("#u-mist").textContent = (p.mistakes || []).length;
+  const box = $("#worlds"); box.innerHTML = "";
+  let n = 0;
+  DATA.worlds.forEach(w => {
+    const objs = DATA.objectives.filter(o => o.world === w.id);
+    const el = document.createElement("div"); el.className = "world";
+    el.innerHTML = `<div class="head" style="background:${w.color}"><span>${w.icon}</span><div>${esc(w.name)}<small>${esc(w.domain)}</small></div></div><div class="levels"></div>`;
+    objs.forEach(o => {
+      n++;
+      const b = p.best[o.id], open = isOpen(o.id);
+      const btn = document.createElement("button"); btn.className = "level" + (open ? "" : " locked");
+      btn.innerHTML = `<span class="num" style="background:${w.color}">${open ? n : "🔒"}</span><span class="t">${esc(o.title)}</span><span class="s">${starStr(b ? b.stars : 0)}</span>`;
+      btn.title = o.outcome;
+      btn.onclick = () => { if (!open) { toast("Get 1 star in the level before to open this one."); SND.no(); return; } SND.tap(); startQuiz(o.id); };
+      el.querySelector(".levels").appendChild(btn);
+    });
+    box.appendChild(el);
+  });
+  show("#s-map");
+}
+
+/* ---------- quiz ---------- */
+const Q = { obj: null, list: [], i: 0, answers: {}, streak: 0, done: false, log: [] };
+const CHEERS = ["Great job!", "Super!", "You're a star!", "Brilliant!", "Keep going!", "Wow!"];
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startQuiz(obj){
+  Q.obj = obj; Q.i = 0; Q.answers = {}; Q.streak = 0; Q.log = [];
+  const qs = obj === "REVIEW" ? (S.profile.mistakes || []).map(id => QBYID[id]).filter(Boolean) : DATA.questions[obj];
+  if (!qs.length) { toast("No mistakes to practice. Well done! 🎉"); return; }
+  Q.list = shuffle(qs).map(q => ({ q, order: shuffle(q.c.map((_, k) => k)) }));
+  show("#s-quiz"); renderQ();
+}
+function renderQ(){
+  const { q, order } = Q.list[Q.i], o = OBJ[q.obj], w = WORLD[o.world];
+  Q.done = false;
+  $("#q-prog").style.width = (Q.i / Q.list.length * 100) + "%";
+  $("#q-count").textContent = (Q.i + 1) + " / " + Q.list.length;
+  $("#q-streak").textContent = Q.streak;
+  $("#q-tag").textContent = (Q.obj === "REVIEW" ? "Mistakes review · " : "") + o.title; $("#q-tag").style.background = w.color;
+  $("#q-text").textContent = q.q;
+  $("#q-vis").innerHTML = q.v || ""; $("#q-vis").style.display = q.v ? "flex" : "none";
+  $("#q-coach").textContent = Q.i === 0 ? "Read carefully. You can do it!" : CHEERS[Math.floor(Math.random() * CHEERS.length)];
+  $("#q-hint").style.display = "none"; $("#q-fb").className = "feedback"; $("#b-next").style.display = "none"; $("#b-hint").disabled = false;
+  const box = $("#q-choices"); box.innerHTML = "";
+  order.forEach(k => {
+    const b = document.createElement("button"); b.className = "choice"; b.textContent = q.c[k];
+    b.onclick = () => choose(k, b); box.appendChild(b);
+  });
+}
+function choose(k, btn){
+  if (Q.done) return; Q.done = true;
+  const { q, order } = Q.list[Q.i], ok = k === q.a;
+  Q.answers[q.id] = k; Q.log.push({ q, k, ok });
+  $$("#q-choices .choice").forEach((b, idx) => { b.disabled = true; if (order[idx] === q.a) b.classList.add("ok"); });
+  const fb = $("#q-fb");
+  if (ok) { btn.classList.add("ok"); Q.streak++; SND.ok(); fb.className = "feedback ok"; fb.innerHTML = "✅ Correct! " + esc(q.e); $("#q-coach").textContent = Q.streak >= 3 ? "🔥 " + Q.streak + " in a row!" : CHEERS[Q.i % CHEERS.length]; if (Q.streak >= 3) burst(6); }
+  else { btn.classList.add("no"); Q.streak = 0; SND.no(); fb.className = "feedback no"; fb.innerHTML = "❌ The answer is <b>" + esc(q.c[q.a]) + "</b>. " + esc(q.e); $("#q-coach").textContent = "That's OK. Mistakes help us learn!"; }
+  $("#q-streak").textContent = Q.streak;
+  $("#b-next").style.display = "inline-flex"; $("#b-next").textContent = Q.i === Q.list.length - 1 ? "Finish 🏁" : "Next ➜";
+  $("#b-next").focus();
+}
+$("#b-next").onclick = () => { if (window.speechSynthesis) speechSynthesis.cancel(); if (Q.i < Q.list.length - 1) { Q.i++; renderQ(); } else finishQuiz(); };
+$("#b-hint").onclick = () => { const { q } = Q.list[Q.i]; $("#q-hint").textContent = "💡 " + q.h; $("#q-hint").style.display = "block"; $("#b-hint").disabled = true; };
+$("#b-read").onclick = () => { const { q, order } = Q.list[Q.i]; speak(q.q + ". Choices: " + order.map(k => q.c[k]).join(". ")); };
+$("#b-quit").onclick = () => { if (confirm("Leave this level? Your answers will not be saved.")) openMap(); };
+
+async function finishQuiz(){
+  $("#q-prog").style.width = "100%";
+  const local = grade(Q.obj, Q.answers, S.profile.mistakes || []);
+  showResult(local, true);
+  try {
+    const r = await api("submit", { token: S.token, obj: Q.obj, answers: Q.answers });
+    S.profile = r.profile; saveSession(); showResult(r.result, false);
+  } catch(err){ $("#r-msg").textContent = "Could not save: " + err.message; }
+}
+function showResult(r, pending){
+  const review = Q.obj === "REVIEW";
+  $("#r-face").textContent = r.pct >= 80 ? "🏆" : r.pct >= 60 ? "🦉" : "💪";
+  $("#r-title").textContent = r.pct === 100 ? "Perfect!" : r.pct >= 80 ? "Amazing!" : r.pct >= 60 ? "Good work!" : "Keep practicing!";
+  $("#r-stars").style.display = review ? "none" : "block";
+  $("#r-stars").innerHTML = [0, 1, 2].map(i => `<span class="${i < r.stars ? "" : "off"}">⭐</span>`).join("");
+  $("#r-score").textContent = r.correct + " / " + r.total;
+  $("#r-xp").textContent = r.xp; $("#r-coins").textContent = r.coins;
+  $("#r-msg").style.color = pending ? "#7a5a2a" : "var(--good)";
+  $("#r-msg").textContent = pending ? "Saving…" : "Saved ✔";
+  $("#r-review").style.display = "none";
+  $("#r-review").innerHTML = Q.log.map(x => `<div class="${x.ok ? "" : "w"}">${x.ok ? "✅" : "❌"} ${esc(x.q.q)}<br><small>Your answer: <b>${esc(x.q.c[x.k])}</b>${x.ok ? "" : " · Correct: <b>" + esc(x.q.c[x.q.a]) + "</b>"}</small></div>`).join("");
+  if (pending) { show("#s-result"); if (r.pct >= 80) { SND.win(); burst(24); } }
+}
+$("#b-rev").onclick = () => { const r = $("#r-review"); r.style.display = r.style.display === "block" ? "none" : "block"; };
+$("#b-again").onclick = () => startQuiz(Q.obj);
+$("#b-map").onclick = openMap;
+$("#b-mist").onclick = () => startQuiz("REVIEW");
+function burst(n){ const e = ["⭐", "🎉", "✨", "🪙", "🎈"]; for (let i = 0; i < n; i++) { const s = document.createElement("div"); s.className = "confetti"; s.textContent = e[i % e.length]; s.style.left = Math.random() * 100 + "vw"; s.style.animationDuration = 1.6 + Math.random() * 1.6 + "s"; document.body.appendChild(s); setTimeout(() => s.remove(), 3400); } }
+
+/* ---------- leaderboard ---------- */
+$("#b-top").onclick = async () => {
+  $("#mod-top").classList.add("on"); $("#top-list").textContent = "Loading…";
+  try { const r = await api("leaderboard", { token: S.token }); const medals = ["🥇", "🥈", "🥉", "4", "5"];
+    $("#top-list").innerHTML = r.top.length ? r.top.map((s, i) => `<div class="rank"><b>${medals[i]}</b><span>${esc(s.name)}<br><small>${esc(s.cls || "")}</small></span>⭐ ${s.stars} · ⚡ ${s.xp}</div>`).join("") : "No players yet.";
+  } catch(err){ $("#top-list").textContent = err.message; }
+};
+$$("[data-close]").forEach(b => b.onclick = () => b.closest(".modal").classList.remove("on"));
+
+/* ---------- teacher ---------- */
+$("#b-teacher").onclick = () => { $("#mod-teacher").classList.add("on"); $("#t-pass").focus(); };
+$("#f-teacher").onsubmit = async e => {
+  e.preventDefault(); $("#m-teacher").textContent = "";
+  try { const r = await api("teacherLogin", { pass: $("#t-pass").value }); S.tToken = r.token; $("#t-pass").value = ""; $("#mod-teacher").classList.remove("on"); loadTeacher(); }
+  catch(err){ $("#m-teacher").textContent = err.message; }
+};
+let TD = null;
+async function loadTeacher(){
+  show("#s-teacher"); $("#t-table").innerHTML = "<tr><td>Loading…</td></tr>";
+  try { TD = await api("teacherData", { token: S.tToken });
+    const sel = $("#t-cls"), cur = sel.value; sel.innerHTML = "<option value=''>All classes</option>";
+    Array.from(new Set(TD.students.map(s => s.cls).filter(Boolean))).sort().forEach(c => { const o = document.createElement("option"); o.value = o.textContent = c; sel.appendChild(o); });
+    sel.value = cur; if (TD.sheetUrl) { $("#b-sheet").href = TD.sheetUrl; $("#b-sheet").style.display = "inline-flex"; }
+    renderTeacher();
+  } catch(err){ $("#t-table").innerHTML = "<tr><td>" + esc(err.message) + "</td></tr>"; }
+}
+const cellClass = p => p == null ? "c-n" : p >= 80 ? "c-g" : p >= 50 ? "c-y" : "c-r";
+function renderTeacher(){
+  const cls = $("#t-cls").value, list = TD.students.filter(s => !cls || s.cls === cls).sort((a, b) => (a.cls || "").localeCompare(b.cls || "") || a.name.localeCompare(b.name));
+  const objs = DATA.objectives;
+  const tried = list.filter(s => Object.keys(s.best || {}).length).length;
+  let sum = 0, cnt = 0; list.forEach(s => objs.forEach(o => { const b = s.best[o.id]; if (b) { sum += b.pct; cnt++; } }));
+  const mastered = objs.map(o => list.length ? Math.round(list.filter(s => s.best[o.id] && s.best[o.id].pct >= 80).length * 100 / list.length) : 0);
+  const weakest = objs.map((o, i) => [o, mastered[i]]).sort((a, b) => a[1] - b[1])[0];
+  $("#t-kpis").innerHTML = `<div class="kpi"><b>${list.length}</b>Students</div><div class="kpi"><b>${tried}</b>Played at least once</div><div class="kpi"><b>${cnt ? Math.round(sum / cnt) : 0}%</b>Average score</div><div class="kpi"><b style="font-size:1.1rem">${weakest ? esc(weakest[0].title) : "-"}</b>Needs most support</div>`;
+  $("#t-bars").innerHTML = objs.map((o, i) => { const p = mastered[i], c = p >= 80 ? "var(--good)" : p >= 50 ? "var(--mid)" : "var(--bad)"; return `<div class="objbar" title="${esc(o.outcome)}"><span class="lab">${i + 1}. ${esc(o.title)}</span><span class="track"><i style="width:${p}%;background:${c}"></i></span><span class="pc">${p}%</span></div>`; }).join("");
+  let h = "<tr><th class='name'>Student</th><th>Class</th><th>⚡ XP</th><th>⭐</th>" + objs.map((o, i) => `<th title="${esc(o.outcome)}">${i + 1}<br><small>${o.id}</small></th>`).join("") + "<th>Mistakes</th><th></th></tr>";
+  h += list.map((s, si) => "<tr><td class='name'>" + esc(s.name) + "</td><td>" + esc(s.cls || "") + "</td><td>" + s.xp + "</td><td>" + s.stars + "</td>" + objs.map(o => { const b = s.best[o.id]; return `<td class="${cellClass(b ? b.pct : null)}">${b ? b.pct + "%" : "–"}</td>`; }).join("") + "<td>" + (s.mistakes || []).length + "</td><td><button class='btn sm ghost' data-reset='" + si + "'>🔑</button></td></tr>").join("");
+  if (!list.length) h += "<tr><td class='name' colspan='" + (objs.length + 6) + "'>No students yet.</td></tr>";
+  $("#t-table").innerHTML = h;
+  $$("[data-reset]").forEach(b => b.onclick = () => { const s = list[b.dataset.reset]; $("#reset-who").textContent = s.name + " (" + (s.cls || "") + ")"; $("#f-reset").dataset.name = s.name; $("#reset-pass").value = ""; $("#m-reset").textContent = ""; $("#mod-reset").classList.add("on"); });
+  TD._view = list;
+}
+$("#f-reset").onsubmit = async e => {
+  e.preventDefault();
+  try { await api("resetPassword", { token: S.tToken, name: $("#f-reset").dataset.name, newPass: $("#reset-pass").value }); $("#mod-reset").classList.remove("on"); toast("Password changed ✔"); }
+  catch(err){ $("#m-reset").textContent = err.message; }
+};
+$("#t-cls").onchange = renderTeacher;
+$("#b-trefresh").onclick = loadTeacher;
+$("#b-texit").onclick = () => { S.tToken = null; show(S.profile ? "#s-map" : "#s-login"); };
+$("#b-csv").onclick = () => {
+  if (!TD) return; const objs = DATA.objectives;
+  const rows = [["Student", "Class", "XP", "Stars"].concat(objs.map(o => o.id + " " + o.title), ["Mistakes"])];
+  TD._view.forEach(s => rows.push([s.name, s.cls || "", s.xp, s.stars].concat(objs.map(o => s.best[o.id] ? s.best[o.id].pct : ""), [(s.mistakes || []).length])));
+  const csv = "\uFEFF" + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "nafes-math-g3-results.csv"; a.click();
+};
+
+/* ---------- full screen ---------- */
+$("#b-fs").onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") $$(".modal.on").forEach(m => m.classList.remove("on")); });
+
+/* ---------- restore session ---------- */
+try { const s = JSON.parse(sessionStorage.getItem("nmq_s")); if (s && s.token && s.profile) { S.token = s.token; S.profile = s.profile; openMap(); } } catch(e){}
+})();
+</script>
+</body>
+</html>
