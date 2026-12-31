@@ -396,7 +396,7 @@ body.art #s-login .card{box-shadow:0 10px 0 #0004,0 20px 50px #0007,inset 0 0 0 
 <section class="screen" id="s-teacher">
   <div class="twrap">
     <div class="bar">
-      <div class="who">👩‍🏫 Teacher dashboard<small>Mastery of each Nafes objective</small></div>
+      <div class="who">👩‍🏫 Teacher dashboard<small id="t-who">Mastery of each Nafes objective</small></div>
       <select id="t-cls" style="width:auto"></select>
       <button class="btn sm ghost" id="b-trefresh">🔄 Refresh</button>
       <button class="btn sm ghost" id="b-csv">⬇️ CSV</button>
@@ -428,7 +428,7 @@ body.art #s-login .card{box-shadow:0 10px 0 #0004,0 20px 50px #0007,inset 0 0 0 
   <button class="btn big" id="b-mock-go">Start the test ⏱️</button><button class="link" data-close>Cancel</button></div></div>
 <div class="modal" id="mod-cert"><div class="card" style="max-width:640px"><div id="cert-view"></div><div id="cert-actions"></div><button class="btn big ghost" data-close>Close</button></div></div>
 <div class="modal" id="mod-top"><div class="card"><h2 style="margin-top:0">🏆 Top 5</h2><div id="top-list">Loading…</div><button class="btn big" data-close>Close</button></div></div>
-<div class="modal" id="mod-teacher"><div class="card"><h2 style="margin-top:0">👩‍🏫 Teacher login</h2><form id="f-teacher"><label for="t-pass">Teacher password</label><input id="t-pass" type="password" required><button class="btn big" type="submit">Open dashboard</button><div class="msg" id="m-teacher"></div></form><button class="link" data-close>Cancel</button></div></div>
+<div class="modal" id="mod-teacher"><div class="card"><h2 style="margin-top:0">👩‍🏫 Teacher login</h2><form id="f-teacher"><label for="t-user">Username</label><input id="t-user" autocomplete="username" placeholder="e.g. principal" autocapitalize="none" spellcheck="false"><label for="t-pass">Password</label><input id="t-pass" type="password" autocomplete="current-password" required><button class="btn big" type="submit">Open dashboard</button><div class="msg" id="m-teacher"></div></form><button class="link" data-close>Cancel</button></div></div>
 <div class="modal" id="mod-reset"><div class="card"><h2 style="margin-top:0">🔑 New password</h2><p id="reset-who"></p><form id="f-reset"><label for="reset-pass">New password for the student</label><input id="reset-pass" required minlength="4" maxlength="30"><button class="btn big" type="submit">Save</button><div class="msg" id="m-reset"></div></form><button class="link" data-close>Cancel</button></div></div>
 
 <button class="icon-btn fs" id="b-fs" title="Full screen">⛶</button>
@@ -520,7 +520,7 @@ const local = {
   async leaderboard(){ const db = dbLoad(); return { top: Object.values(db.students).map(profileOf).sort((a, b) => b.xp - a.xp).slice(0, 5) }; },
   async buy(d){ const db = dbLoad(), st = db.students[String(d.token).slice(5)]; if (!st) throw new Error("Please log in again."); shopAction(st, "buy", d.item); dbSave(db); return { profile: profileOf(st) }; },
   async equip(d){ const db = dbLoad(), st = db.students[String(d.token).slice(5)]; if (!st) throw new Error("Please log in again."); shopAction(st, "equip", d.item); dbSave(db); return { profile: profileOf(st) }; },
-  async teacherLogin(d){ if (d.pass !== (CFG.DEMO_TEACHER_PASSWORD || "1234")) throw new Error("Wrong password."); return { token: "demo-teacher" }; },
+  async teacherLogin(d){ if (d.pass !== (CFG.DEMO_TEACHER_PASSWORD || "1234")) throw new Error("Wrong username or password."); return { token: "demo-teacher", staff: { user: d.user || "admin", name: d.user || "Admin", role: "admin", classes: "ALL" } }; },
   async teacherData(){ const db = dbLoad(); return { students: Object.values(db.students).map(st => Object.assign(profileOf(st), { attempts: db.attempts.filter(a => a.k === keyOf(st.name)).length })), sheetUrl: "" }; },
   async resetPassword(d){ const db = dbLoad(), st = db.students[keyOf(d.name)]; if (!st) throw new Error("Student not found."); st.salt = Math.random().toString(36).slice(2); st.hash = await sha(st.salt + d.newPass); dbSave(db); return {}; }
 };
@@ -935,7 +935,7 @@ $$("[data-close]").forEach(b => b.onclick = () => b.closest(".modal").classList.
 $("#b-teacher").onclick = () => { $("#mod-teacher").classList.add("on"); $("#t-pass").focus(); };
 $("#f-teacher").onsubmit = async e => {
   e.preventDefault(); $("#m-teacher").textContent = "";
-  try { const r = await api("teacherLogin", { pass: $("#t-pass").value }); S.tToken = r.token; $("#t-pass").value = ""; $("#mod-teacher").classList.remove("on"); loadTeacher(); }
+  try { const r = await api("teacherLogin", { user: $("#t-user").value.trim(), pass: $("#t-pass").value }); S.tToken = r.token; S.staff = r.staff || null; $("#t-pass").value = ""; $("#mod-teacher").classList.remove("on"); loadTeacher(); }
   catch(err){ $("#m-teacher").textContent = err.message; }
 };
 let TD = null;
@@ -944,7 +944,7 @@ async function loadTeacher(){
   try { TD = await api("teacherData", { token: S.tToken });
     const sel = $("#t-cls"), cur = sel.value; sel.innerHTML = "<option value=''>All classes</option>";
     Array.from(new Set(TD.students.map(s => s.cls).filter(Boolean))).sort().forEach(c => { const o = document.createElement("option"); o.value = o.textContent = c; sel.appendChild(o); });
-    sel.value = cur; if (TD.sheetUrl) { $("#b-sheet").href = TD.sheetUrl; $("#b-sheet").style.display = "inline-flex"; }
+    sel.value = cur; const me = TD.staff || S.staff; if (me) $("#t-who").textContent = "Logged in as " + me.name + " (" + me.role + ")" + (me.classes && me.classes.toUpperCase() !== "ALL" ? " · classes " + me.classes : ""); if (TD.sheetUrl) { $("#b-sheet").href = TD.sheetUrl; $("#b-sheet").style.display = "inline-flex"; }
     renderTeacher();
   } catch(err){ $("#t-table").innerHTML = "<tr><td>" + esc(err.message) + "</td></tr>"; }
 }
@@ -972,7 +972,7 @@ $("#f-reset").onsubmit = async e => {
 };
 $("#t-cls").onchange = renderTeacher;
 $("#b-trefresh").onclick = loadTeacher;
-$("#b-texit").onclick = () => { S.tToken = null; show(S.profile ? "#s-map" : "#s-login"); };
+$("#b-texit").onclick = () => { S.tToken = null; S.staff = null; show(S.profile ? "#s-map" : "#s-login"); };
 $("#b-csv").onclick = () => {
   if (!TD) return; const objs = DATA.objectives;
   const rows = [["Student", "Class", "XP", "Stars"].concat(objs.map(o => o.id + " " + o.title), ["Practice test %", "Mistakes"])];
