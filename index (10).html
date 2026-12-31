@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#2b1d6b">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Nafes Math Quest</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24124d;--paper:#fffaf0;--edge:#5a3a12;--gold:#ffc83d;--good:#22b866;--bad:#ef4b4b;--mid:#ffb020;--sky1:#3d2a96;--sky2:#7b5cff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink)}
+body{background:radial-gradient(1200px 600px at 70% -10%,#9b83ff 0,transparent 60%),linear-gradient(180deg,var(--sky1),var(--sky2) 55%,#ffb38a 100%);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+.stars-bg{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(2px 2px at 80% 20%,#fff9,transparent),radial-gradient(1.5px 1.5px at 50% 10%,#fff7,transparent),radial-gradient(2px 2px at 10% 70%,#fff5,transparent),radial-gradient(1.5px 1.5px at 90% 60%,#fff6,transparent);z-index:0}
+.hills{position:fixed;left:0;right:0;bottom:0;height:22vh;pointer-events:none;z-index:0;background:radial-gradient(60% 120% at 20% 100%,#3fbf6f 0 60%,transparent 61%),radial-gradient(70% 140% at 85% 100%,#2fa35d 0 60%,transparent 61%)}
+.screen{display:none;position:relative;z-index:1;min-height:100vh;padding:18px 14px 40px}
+.screen.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border:5px solid var(--edge);border-radius:26px;box-shadow:0 10px 0 #0004,inset 0 0 0 3px #f3d9a6;padding:22px}
+.center{max-width:460px;margin:4vh auto 0}
+h1{margin:0;line-height:1;font-size:2.4rem}
+h1 .a{color:#6b3cff;display:block}h1 .b{color:#ff6a2b;display:block;font-size:1.6rem}
+.brand{display:flex;gap:10px;align-items:center;font-size:.9rem;font-weight:700;color:#7a5a2a;margin-bottom:10px}
+.brand .owl{font-size:2.6rem;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.tabs{display:flex;background:#f0dcb4;border-radius:18px;padding:5px;margin:16px 0}
+.tabs button{flex:1;border:0;background:transparent;font:inherit;font-weight:800;padding:9px;border-radius:14px;color:#7a5a2a;cursor:pointer}
+.tabs button.on{background:#fff;color:#6b3cff;box-shadow:0 2px 0 #0002}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:.95rem}
+input,select{width:100%;font:inherit;font-size:1.05rem;padding:11px 14px;border-radius:16px;border:3px solid #e9c98d;background:#fffdf7;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:#8c6bff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;font:inherit;font-weight:800;font-size:1.1rem;padding:12px 20px;border-radius:18px;cursor:pointer;color:#fff;background:linear-gradient(#8f6bff,#5b34e0);box-shadow:0 5px 0 #33188f;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #33188f}
+.btn.big{width:100%;margin-top:16px;font-size:1.25rem}
+.btn.orange{background:linear-gradient(#ffab4a,#ff7a1a);box-shadow:0 5px 0 #b44c00}
+.btn.green{background:linear-gradient(#45d987,#1ea65a);box-shadow:0 5px 0 #0f6b39}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 4px 0 #0002;border:3px solid #e9c98d}
+.btn.sm{font-size:.95rem;padding:8px 14px;border-radius:14px}
+.link{background:none;border:0;font:inherit;color:#7a5a2a;text-decoration:underline;cursor:pointer;margin-top:12px;display:block;width:100%}
+.msg{min-height:1.4em;margin-top:8px;font-weight:700;color:var(--bad);text-align:center}
+.demo{background:#fff3c4;border:2px dashed #e0a800;color:#7a5400;border-radius:12px;padding:6px 10px;font-size:.85rem;text-align:center;margin-top:10px}
+/* top bar */
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:980px;margin:0 auto 14px}
+.pill{background:#fffaf0;border:3px solid var(--edge);border-radius:999px;padding:4px 12px;font-weight:800;display:flex;align-items:center;gap:6px;box-shadow:0 3px 0 #0003}
+.who{flex:1;min-width:150px;color:#fff;font-weight:800;font-size:1.1rem;text-shadow:0 2px 0 #0004}
+.who small{display:block;font-weight:600;opacity:.85;font-size:.85rem}
+.icon-btn{width:46px;height:46px;border-radius:14px;border:3px solid var(--edge);background:#fffaf0;font-size:1.3rem;cursor:pointer;box-shadow:0 3px 0 #0003}
+/* map */
+.worlds{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.world{border-radius:26px;border:5px solid var(--edge);background:var(--paper);overflow:hidden;box-shadow:0 8px 0 #0004}
+.world .head{padding:12px 16px;color:#fff;display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;text-shadow:0 2px 0 #0003}
+.world .head span{font-size:2rem}
+.world .head small{display:block;font-size:.8rem;font-weight:600;opacity:.9}
+.levels{padding:12px;display:grid;gap:10px}
+.level{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:#fff;border:3px solid #efd7a8;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;transition:transform .1s}
+.level:hover{transform:translateY(-2px)}
+.level .num{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:1.1rem;box-shadow:inset 0 -4px 0 #0003}
+.level .t{flex:1;font-weight:700;line-height:1.15}
+.level .s{font-size:1.05rem;letter-spacing:1px;white-space:nowrap}
+.level.locked{opacity:.55;cursor:not-allowed;filter:grayscale(.6)}
+.level.locked .num{background:#9a8f80!important}
+.dock{max-width:980px;margin:18px auto 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+/* quiz */
+.qwrap{max-width:760px;margin:0 auto}
+.qtop{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.prog{flex:1;min-width:140px;height:20px;background:#fff6;border-radius:99px;border:3px solid var(--edge);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd34d,#ff8a3d);transition:width .4s}
+.coach{display:flex;gap:10px;align-items:flex-end;margin-bottom:10px}
+.coach .owl{font-size:3.2rem;line-height:1;animation:bob 2.4s ease-in-out infinite}
+.bubble{background:#fff;border:3px solid var(--edge);border-radius:18px 18px 18px 4px;padding:8px 14px;font-weight:700;max-width:520px}
+.qtext{font-size:1.45rem;font-weight:800;line-height:1.3;margin:4px 0 10px}
+.qtag{display:inline-block;font-size:.85rem;font-weight:800;color:#fff;border-radius:99px;padding:2px 12px;margin-bottom:6px}
+.visual{display:flex;justify-content:center;margin:8px 0 14px}
+.seq{font-size:2.1rem;letter-spacing:4px;text-align:center;line-height:1.5}
+.seq b{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border:3px dashed #8c6bff;border-radius:12px;color:#8c6bff;font-size:.8em;vertical-align:middle}
+.seq .big{font-size:1.3em}.seq .sm{font-size:.6em}
+.steps{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.steps>div{background:#fff;border:3px solid #efd7a8;border-radius:16px;padding:6px 12px;text-align:center;font-size:1.4rem;min-width:90px}
+.steps i{display:block;font-style:normal;font-size:.85rem;font-weight:800;color:#7a5a2a}
+.steps b{font-size:1.6rem;color:#8c6bff}
+.money{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.note{display:inline-grid;place-items:center;width:92px;height:48px;border-radius:8px;font-weight:800;font-size:1.2rem;color:#fff;border:3px solid #0003;box-shadow:0 3px 0 #0003;position:relative}
+.note::after{content:"SAR";position:absolute;bottom:1px;right:6px;font-size:.6rem;opacity:.8}
+.n500{background:#2c7a4b}.n100{background:#c0392b}.n50{background:#6a3fa0}.n10{background:#8b5a2b}.n5{background:#1f8a8a}
+.coin{display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#d9a520);border:3px solid #a87a00;font-weight:800}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.choice{font:inherit;font-weight:800;font-size:1.2rem;padding:14px;border-radius:18px;border:3px solid #e9c98d;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #0002;text-align:center;transition:transform .08s}
+.choice:hover:not(:disabled){transform:translateY(-2px);border-color:#8c6bff}
+.choice.ok{background:#d8ffe8;border-color:var(--good);animation:yay .4s}
+.choice.no{background:#ffe1e1;border-color:var(--bad);animation:shake .35s}
+.choice:disabled{cursor:default}
+@keyframes yay{50%{transform:scale(1.05)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tools{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.feedback{margin-top:12px;border-radius:16px;padding:10px 14px;font-weight:700;display:none}
+.feedback.ok{display:block;background:#e5fff0;border:3px solid var(--good)}
+.feedback.no{display:block;background:#fff0f0;border:3px solid var(--bad)}
+.hintbox{display:none;margin-top:10px;background:#fff8d6;border:3px dashed #e0a800;border-radius:16px;padding:8px 14px;font-weight:700}
+/* result */
+.result{text-align:center}
+.bigstars{font-size:3.4rem;letter-spacing:6px;margin:6px 0}
+.bigstars .off{filter:grayscale(1);opacity:.35}
+.score{font-size:2.6rem;font-weight:800;color:#6b3cff}
+.gains{display:flex;gap:10px;justify-content:center;margin:10px 0 16px;flex-wrap:wrap}
+.review{text-align:left;margin-top:14px;display:none}
+.review div{border-radius:14px;padding:8px 12px;margin:6px 0;border:2px solid #efd7a8;background:#fff}
+.review .w{border-color:var(--bad)}
+/* modal */
+.modal{position:fixed;inset:0;background:#120a33aa;display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+.modal.on{display:flex}
+.modal .card{width:100%;max-width:480px;max-height:90vh;overflow:auto}
+.rank{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:#fff;border:2px solid #efd7a8;margin:8px 0;font-weight:700}
+.rank b{width:34px;font-size:1.4rem;text-align:center}
+.rank span{flex:1}
+/* teacher */
+.twrap{max-width:1200px;margin:0 auto}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--paper);border:4px solid var(--edge);border-radius:20px;padding:12px;text-align:center;box-shadow:0 5px 0 #0003}
+.kpi b{display:block;font-size:2rem;color:#6b3cff}
+.tablebox{overflow:auto;background:#fff;border:4px solid var(--edge);border-radius:20px;box-shadow:0 5px 0 #0003}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:7px 8px;border-bottom:1px solid #eee;text-align:center;white-space:nowrap}
+th{background:#f6ead0;position:sticky;top:0;z-index:1}
+td.name,th.name{text-align:left;position:sticky;left:0;background:#fff;z-index:2}
+th.name{background:#f6ead0;z-index:3}
+.c-g{background:#c9f5d9}.c-y{background:#fff0b3}.c-r{background:#ffd2d2}.c-n{color:#bbb}
+.objbars{display:grid;gap:6px;margin:14px 0}
+.objbar{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #efd7a8;border-radius:12px;padding:6px 10px;font-weight:700;font-size:.9rem}
+.objbar .lab{width:260px;flex:none}
+.objbar .track{flex:1;height:14px;background:#eee;border-radius:99px;overflow:hidden}
+.objbar .track i{display:block;height:100%}
+.objbar .pc{width:48px;text-align:right}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:#fff;margin:6px 0}
+.legend span{padding:2px 10px;border-radius:99px;color:var(--ink)}
+/* ===== game modes ===== */
+.modes{display:grid;gap:10px;margin:10px 0}
+.modebtn{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;padding:12px 14px;border-radius:18px;border:3px solid #e9c98d;background:#fff;cursor:pointer;color:var(--ink);box-shadow:0 4px 0 #0002}
+.modebtn:hover{border-color:#8c6bff;transform:translateY(-2px)}
+.modebtn .ic{font-size:2.2rem}
+.modebtn b{display:block;font-size:1.15rem}.modebtn small{display:block;color:#7a5a2a;font-weight:600}
+.modebtn.last{outline:3px dashed #8c6bff;outline-offset:2px}
+.level.bosslv{background:linear-gradient(90deg,#2b1d6b,#5b34e0);color:#fff;border-color:#2b1d6b}
+.level.bosslv .num{background:#ff5a5a!important;font-size:1.4rem}
+.scene{display:none;margin-bottom:12px;border:5px solid var(--edge);border-radius:24px;overflow:hidden;position:relative;box-shadow:0 6px 0 #0004;background:#bfe9ff}
+.scene.on{display:block}
+/* race */
+.track{position:relative;padding:10px 46px 10px 10px;background:repeating-linear-gradient(90deg,#5a5a66 0 40px,#55555f 40px 80px)}
+.lane{position:relative;height:52px;border-bottom:3px dashed #ffffff66}
+.lane:last-of-type{border-bottom:0}
+.lane small{position:absolute;left:4px;top:2px;color:#fff;font-weight:800;font-size:.75rem;opacity:.8}
+.kart{position:absolute;top:6px;left:0;font-size:2.4rem;transform:scaleX(-1);transition:left .8s cubic-bezier(.2,.9,.3,1.2)}
+.kart.me{filter:drop-shadow(0 0 6px #ffd34d)}
+.kart.boost{animation:boost .5s}
+@keyframes boost{50%{transform:scaleX(-1) translateY(-6px) rotate(8deg)}}
+.finish{position:absolute;right:0;top:0;bottom:0;width:40px;display:grid;place-items:center;font-size:1.8rem;background:repeating-conic-gradient(#fff 0 25%,#222 0 50%) 0 0/16px 16px}
+.place{position:absolute;right:52px;top:8px;background:#fff;border-radius:99px;padding:0 10px;font-weight:800;font-size:.9rem;border:2px solid var(--edge)}
+/* run */
+.runway{position:relative;height:150px;background:linear-gradient(#8fd3ff,#d6f1ff 70%)}
+.runway .ground{position:absolute;left:0;right:0;bottom:0;height:38px;background:repeating-linear-gradient(90deg,#3fae5f 0 30px,#36a055 30px 60px);border-top:6px solid #2a8a47;animation:scroll .8s linear infinite}
+.runway.stop .ground,.runway.stop .cloud{animation-play-state:paused}
+@keyframes scroll{to{background-position:-60px 0}}
+.cloud{position:absolute;top:14px;font-size:2rem;opacity:.9;animation:cloud 12s linear infinite}
+@keyframes cloud{from{left:100%}to{left:-15%}}
+.runner{position:absolute;left:18%;bottom:34px;font-size:3rem;transform:scaleX(-1)}
+.runner.go{animation:runbob .35s infinite alternate}
+@keyframes runbob{to{transform:scaleX(-1) translateY(-4px)}}
+.runner.jump{animation:jump .7s ease-out}
+@keyframes jump{40%{transform:scaleX(-1) translateY(-70px) rotate(-15deg)}100%{transform:scaleX(-1)}}
+.runner.trip{animation:trip .7s}
+@keyframes trip{30%{transform:scaleX(-1) rotate(-70deg) translateY(10px)}100%{transform:scaleX(-1)}}
+.obst{position:absolute;left:30%;bottom:34px;font-size:2.4rem;display:none}
+.pick{position:absolute;left:24%;bottom:90px;font-size:2rem;opacity:0}
+.pick.show{animation:pick .9s}
+@keyframes pick{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-40px)}}
+.hud{position:absolute;right:10px;top:8px;background:#fff;border:3px solid var(--edge);border-radius:99px;padding:0 12px;font-weight:800}
+.choices.doors .choice{border-radius:18px 18px 6px 6px;background:linear-gradient(#a0612b,#7b4519);color:#fff;border-color:#5a3210;min-height:70px}
+.choices.doors .choice::before{content:"🚪 "}
+.choices.doors .choice.ok{background:linear-gradient(#45d987,#1ea65a)}
+.choices.doors .choice.no{background:linear-gradient(#ff7b7b,#d63a3a)}
+/* balloons */
+.choices.balloons{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:10px 0 30px}
+.choices.balloons .choice{position:relative;width:150px;height:170px;border-radius:50% 50% 46% 46%;border:0;color:#fff;font-size:1.15rem;line-height:1.15;padding:18px 12px;display:flex;align-items:center;justify-content:center;box-shadow:inset -12px -16px 0 #0002,0 6px 0 #0002;animation:float 2.6s ease-in-out infinite;text-shadow:0 2px 0 #0004}
+.choices.balloons .choice::after{content:"";position:absolute;bottom:-26px;left:50%;width:2px;height:28px;background:#7a5a2a}
+.choices.balloons .choice:nth-child(1){background:#ff5a7a}.choices.balloons .choice:nth-child(2){background:#3fa9ff;animation-delay:.4s}
+.choices.balloons .choice:nth-child(3){background:#ffb020;animation-delay:.8s}.choices.balloons .choice:nth-child(4){background:#8c6bff;animation-delay:1.2s}
+@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}
+.choices.balloons .choice.popped{animation:pop .35s forwards}
+@keyframes pop{60%{transform:scale(1.3)}100%{transform:scale(0);opacity:0}}
+.choices.balloons .choice.ok:not(.popped){box-shadow:0 0 0 6px #22b866,0 0 24px #22b866;animation:none}
+.choices.balloons .choice:disabled:not(.ok){opacity:.55}
+/* boss */
+.arena{position:relative;height:170px;display:flex;align-items:center;justify-content:space-around;background:radial-gradient(circle at 50% 120%,#ff8a3d,#2b1d6b 70%)}
+.hero{text-align:center;font-size:3.4rem}
+.hearts{font-size:1.3rem;letter-spacing:2px}
+.bossbox{text-align:center;color:#fff;font-weight:800}
+.boss{display:inline-block;font-size:4.6rem;animation:bossidle 1.6s ease-in-out infinite}
+@keyframes bossidle{50%{transform:translateY(-6px) scale(1.04)}}
+.boss.hit{animation:bosshit .5s}
+@keyframes bosshit{20%{transform:translateX(12px) rotate(10deg);filter:brightness(2)}60%{transform:translateX(-8px)}}
+.boss.atk{animation:bossatk .6s}
+@keyframes bossatk{40%{transform:translateX(-90px) scale(1.2)}}
+.boss.dead{animation:dead 1s forwards}
+@keyframes dead{to{transform:rotate(90deg) translateY(30px);opacity:.3}}
+.hp{width:150px;height:14px;background:#0006;border-radius:99px;margin:4px auto;overflow:hidden;border:2px solid #fff}
+.hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff4d4d,#ffb020);transition:width .5s}
+.vs{font-size:2rem}
+.shot{position:absolute;left:22%;top:45%;font-size:2rem;opacity:0}
+.shot.fly{animation:fly .5s ease-in}
+@keyframes fly{0%{opacity:1;left:22%}100%{opacity:1;left:70%}}
+.shake{animation:shake .4s}
+.seq .md{font-size:.9em}
+.choice.sel{background:#e9e2ff;border-color:#6b3cff}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:10px 0}
+.item{font:inherit;background:#fff;border:3px solid #e9c98d;border-radius:18px;padding:10px 6px;text-align:center;cursor:pointer;color:var(--ink)}
+.item .ic{font-size:2.6rem;display:block}
+.item b{display:block;font-size:.95rem}
+.item small{display:block;font-weight:800}
+.item.owned small{color:var(--good)}
+.item.on{border-color:#6b3cff;box-shadow:0 0 0 3px #b9a7ff}
+.item.cant{opacity:.55}
+.shoptabs{display:flex;gap:8px}
+.shoptabs button{flex:1}
+.cert{background:#fffdf5;border:10px double #c9a227;border-radius:16px;padding:26px 20px;text-align:center;color:#3b2a00}
+.cert h3{font-size:2rem;margin:4px 0;color:#7a4b00;font-family:Georgia,serif}
+.cert .nm{font-size:1.9rem;font-weight:800;color:#5b34e0;border-bottom:2px solid #c9a227;display:inline-block;padding:0 20px;margin:8px 0}
+.cert .seal{font-size:3rem}
+.certlist{display:grid;gap:8px;margin:10px 0}
+.report{text-align:left;margin:10px 0}
+.report div{display:flex;justify-content:space-between;gap:8px;background:#fff;border:2px solid #efd7a8;border-radius:12px;padding:6px 12px;margin:5px 0;font-weight:700}
+.lvl{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:800;color:#fff;margin:6px 0}
+@media print{body *{visibility:hidden!important}#cert-box,#cert-box *{visibility:visible!important}#cert-box{position:fixed;left:0;top:0;width:100%}body{background:#fff!important}.stars-bg,.hills{display:none}}
+/* ===== island map ===== */
+#s-map{padding:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#3a8fb7 0,#1d4f73 55%,#13283f 100%)}
+#s-map.bgimg{background-size:cover;background-position:center;background-attachment:fixed}
+.hud{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(#2a3352,#1b2238);border-bottom:4px solid #d9a441;box-shadow:0 4px 14px #0007}
+.hud-l,.hud-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gpill{display:flex;align-items:center;gap:6px;padding:5px 14px;border-radius:99px;border:3px solid #d9a441;background:linear-gradient(#3b4466,#262d48);color:#fff;font-weight:800;font-size:1.05rem;box-shadow:inset 0 2px 0 #ffffff22,0 3px 0 #0006}
+.gpill b{font-size:1.15rem}
+.who2{padding-left:5px}
+.who2 small{display:block;font-size:.7rem;opacity:.8;font-weight:700;line-height:1}
+.avc{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(#ffb14a,#ff7a1a);box-shadow:inset 0 -3px 0 #0003}
+.gbtn{width:54px;height:54px;border-radius:50%;border:4px solid #d9a441;background:radial-gradient(circle at 40% 30%,#4a5580,#222a45);color:#fff;font-size:1.5rem;cursor:pointer;box-shadow:inset 0 2px 0 #ffffff33,0 4px 0 #0007;display:grid;place-items:center}
+.gbtn:active{transform:translateY(3px)}
+.gbtn.big{width:64px;height:64px;font-size:1.8rem}
+.tagchip{position:fixed;top:84px;left:10px;z-index:15;display:flex;align-items:center;gap:8px;background:#fffdf6;border-radius:12px;padding:6px 12px;box-shadow:0 4px 10px #0005;font-size:1.4rem}
+.tagchip b{display:block;font-size:.85rem;color:#24124d;line-height:1.1}.tagchip small{display:block;font-size:.72rem;color:#6b3cff;font-weight:700}
+.side-r{position:fixed;right:10px;top:42%;z-index:15;display:grid;gap:12px}
+.mapwrap{padding:16px 10px 120px}
+.map{position:relative;max-width:760px;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 0 0 6px #0b2a40,0 20px 60px #000a}
+.map svg{display:block;width:100%;height:auto}
+.mnode{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;cursor:pointer;font:inherit;width:auto;color:inherit;z-index:3}
+.mnode .disc{width:clamp(46px,9vw,66px);height:clamp(46px,9vw,66px);border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:clamp(1.2rem,3vw,1.7rem);color:#4a2b00;background:radial-gradient(circle at 40% 30%,#fff3b0,#f5c542 45%,#c98a12);border:4px solid #7a4b00;box-shadow:0 5px 0 #4a2b00,0 8px 14px #0006}
+.mnode .lab{background:linear-gradient(#2e3758,#1d2440);color:#fff;border:2px solid #d9a441;border-radius:10px;padding:1px 9px;font-weight:800;font-size:clamp(.66rem,1.8vw,.85rem);white-space:nowrap;box-shadow:0 3px 0 #0006;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.mnode .st{font-size:clamp(.7rem,1.8vw,.9rem);letter-spacing:1px;text-shadow:0 1px 2px #000;height:1.1em}
+.mnode.cur .disc{animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 5px 0 #4a2b00,0 0 0 8px #fff6,0 0 30px #ffe066}}
+.mnode.locked .disc{background:radial-gradient(circle at 40% 30%,#e6e6e6,#9a9a9a 60%,#6b6b6b);border-color:#444;color:#333;box-shadow:0 5px 0 #333}
+.mnode.locked .lab{opacity:.75}
+.mnode.bosslv .disc{width:clamp(58px,11vw,82px);height:clamp(58px,11vw,82px);font-size:clamp(1.8rem,4.5vw,2.6rem);background:radial-gradient(circle at 40% 30%,#ff9aa8,#e63950 55%,#8a1030);border-color:#4a0010;box-shadow:0 5px 0 #4a0010,0 8px 16px #0007}
+.mnode.bosslv.locked .disc{filter:grayscale(.85) brightness(.85)}
+.mnode.bosslv .lab{background:linear-gradient(#7a1430,#4a0a1e);border-color:#ff8aa0}
+.mnode:hover .disc{transform:scale(1.07)}
+.mnode.level,.mnode.level.bosslv{background:none!important;border:0!important;padding:0!important;width:auto!important;box-shadow:none!important;opacity:1;filter:none}
+.mnode.level:hover{transform:translate(-50%,-50%)}
+.wsign{position:absolute;transform:translate(-50%,-50%);z-index:2;background:linear-gradient(#a8692f,#7b4519);border:3px solid #4a2a0e;color:#fff5dc;font-weight:800;padding:3px 14px;border-radius:10px;font-size:clamp(.8rem,2.2vw,1.1rem);box-shadow:0 4px 0 #3a1f08;white-space:nowrap;text-shadow:0 2px 0 #0006}
+.wsign small{display:block;font-size:.7em;opacity:.85;font-weight:700}
+.hero-on-map{position:absolute;transform:translate(-50%,-100%);z-index:4;font-size:clamp(2.4rem,7vw,3.6rem);filter:drop-shadow(0 6px 4px #0007);animation:bob 1.8s ease-in-out infinite;pointer-events:none}
+.mdock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:20;display:flex;gap:10px;align-items:center;flex-wrap:nowrap;max-width:98vw}
+.dpill{border:4px solid #d9a441;border-radius:99px;padding:10px 20px;font:inherit;font-weight:800;font-size:1.1rem;color:#fff;cursor:pointer;white-space:nowrap;box-shadow:inset 0 3px 0 #ffffff44,0 5px 0 #0007;text-shadow:0 2px 0 #0005}
+.dpill:active{transform:translateY(3px)}
+.dpill.orange{background:linear-gradient(#ffb347,#f07a12)}
+.dpill.pink{background:linear-gradient(#ff5fc1,#a24bff)}
+.dpill.blue{background:linear-gradient(#4f9dff,#2457d6);font-size:1.25rem;padding:10px 26px}
+body:has(#s-map.on) .fs{display:none}
+@media(max-width:640px){.hide-sm{display:none}.gbtn{width:44px;height:44px;font-size:1.2rem}.gpill{padding:3px 10px;font-size:.9rem}.tagchip{display:none}.mdock{gap:6px}.dpill{padding:7px 10px;font-size:.85rem;border-width:3px}.dpill.blue{font-size:.9rem;padding:7px 12px}.side-r{top:auto;bottom:90px}.gbtn.big{width:52px;height:52px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#24124d;color:#fff;padding:10px 18px;border-radius:14px;font-weight:700;z-index:99;display:none}
+.confetti{position:fixed;top:-40px;font-size:1.8rem;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.loading{opacity:.6;pointer-events:none}
+.fs{position:fixed;left:12px;bottom:12px;z-index:5}
+@media(max-width:560px){h1{font-size:2rem}.qtext{font-size:1.2rem}.objbar .lab{width:140px}.seq{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<div class="stars-bg"></div><div class="hills"></div>
+
+<!-- LOGIN -->
+<section class="screen on" id="s-login">
+  <div class="card center">
+    <div class="brand"><span class="owl">🦉</span><div><div id="t-dept"></div><div id="t-school"></div></div></div>
+    <h1><span class="a" id="t-title"></span><span class="b" id="t-sub"></span></h1>
+    <div class="tabs"><button class="on" data-tab="in">I have an account</button><button data-tab="new">New student</button></div>
+    <form id="f-login" autocomplete="off">
+      <label for="l-name">Your name</label>
+      <input id="l-name" maxlength="40" placeholder="e.g. Omar Khalid" required>
+      <div id="cls-row" style="display:none"><label for="l-cls">Your class</label><select id="l-cls"></select></div>
+      <label for="l-pass">Password</label>
+      <input id="l-pass" type="password" maxlength="30" placeholder="Your secret password" required>
+      <div id="pass2-row" style="display:none"><label for="l-pass2">Type the password again</label><input id="l-pass2" type="password" maxlength="30"></div>
+      <button class="btn big" id="b-go" type="submit">Let's go! 🚀</button>
+      <div class="msg" id="m-login"></div>
+    </form>
+    <button class="link" id="b-teacher">Teacher login</button>
+    <div class="demo" id="demo-note" style="display:none">Demo mode: progress is saved on this device only.</div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="screen" id="s-map">
+  <div class="hud">
+    <div class="hud-l">
+      <div class="gpill who2"><span class="avc" id="u-av">🧒</span><span><b id="u-name"></b><small id="u-cls"></small></span></div>
+      <div class="gpill">⭐ <b id="u-stars">0</b></div>
+      <div class="gpill">🪙 <b id="u-coins">0</b></div>
+      <div class="gpill hide-sm">⚡ <b id="u-xp">0</b></div>
+    </div>
+    <div class="hud-r">
+      <button class="gbtn" id="b-cert" title="Certificates">🎖️</button>
+      <button class="gbtn snd" title="Sound">🔊</button>
+      <button class="gbtn" id="b-fs2" title="Full screen">⛶</button>
+      <button class="gbtn" id="b-logout" title="Log out">🚪</button>
+    </div>
+  </div>
+  <div class="tagchip">🦉 <span><b id="m-title"></b><small id="m-dept"></small></span></div>
+  <div class="side-r">
+    <button class="gbtn big" id="b-shop" title="Shop">🛒</button>
+    <button class="gbtn big" id="b-jump" title="Go to my level">📍</button>
+  </div>
+  <div class="mapwrap"><div class="map" id="map"></div></div>
+  <div class="mdock">
+    <button class="dpill orange" id="b-top">🏆 Top 5</button>
+    <button class="dpill pink" id="b-mock">📝 Nafes Test</button>
+    <button class="dpill blue" id="b-mist">🔍 <span class="hide-sm">My </span>Mistakes (<span id="u-mist">0</span>)</button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="screen" id="s-quiz">
+  <div class="qwrap">
+    <div class="qtop">
+      <button class="icon-btn" id="b-quit" title="Back to map">🏠</button>
+      <div class="prog"><i id="q-prog"></i></div>
+      <div class="pill"><span id="q-count">1 / 5</span></div>
+      <div class="pill" id="q-streak-pill">🔥 <span id="q-streak">0</span></div>
+      <div class="pill" id="q-time-pill" style="display:none">⏱️ <span id="q-time">25:00</span></div>
+      <button class="icon-btn snd" title="Sound">🔊</button>
+    </div>
+    <div class="coach"><span class="owl">🦉</span><div class="bubble" id="q-coach">You can do it!</div></div>
+    <div class="scene" id="scene"></div>
+    <div class="card">
+      <span class="qtag" id="q-tag"></span>
+      <div class="qtext" id="q-text"></div>
+      <div class="visual" id="q-vis"></div>
+      <div class="choices" id="q-choices"></div>
+      <div class="hintbox" id="q-hint"></div>
+      <div class="feedback" id="q-fb"></div>
+      <div class="tools">
+        <button class="btn ghost sm" id="b-read">🔈 Read to me</button>
+        <button class="btn ghost sm" id="b-hint">💡 Hint</button>
+        <span style="flex:1"></span>
+        <button class="btn sm" id="b-next" style="display:none">Next ➜</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section class="screen" id="s-result">
+  <div class="card center result">
+    <div style="font-size:3rem" id="r-face">🦉</div>
+    <h2 style="margin:0" id="r-title">Amazing!</h2>
+    <div class="bigstars" id="r-stars"></div>
+    <div class="score" id="r-score"></div>
+    <div id="r-extra" style="font-weight:800;font-size:1.15rem"></div>
+    <div class="gains"><div class="pill">⚡ +<span id="r-xp">0</span> XP</div><div class="pill">🪙 +<span id="r-coins">0</span></div></div>
+    <div class="msg" id="r-msg"></div>
+    <button class="btn green big" id="b-again">🔁 Try again</button>
+    <button class="btn big" id="b-map">🗺️ Back to map</button>
+    <button class="link" id="b-rev">Review my answers</button>
+    <div class="review" id="r-review"></div>
+  </div>
+</section>
+
+<!-- TEACHER -->
+<section class="screen" id="s-teacher">
+  <div class="twrap">
+    <div class="bar">
+      <div class="who">👩‍🏫 Teacher dashboard<small>Mastery of each Nafes objective</small></div>
+      <select id="t-cls" style="width:auto"></select>
+      <button class="btn sm ghost" id="b-trefresh">🔄 Refresh</button>
+      <button class="btn sm ghost" id="b-csv">⬇️ CSV</button>
+      <a class="btn sm ghost" id="b-sheet" target="_blank" rel="noopener" style="text-decoration:none;display:none">📊 Google Sheet</a>
+      <button class="btn sm orange" id="b-texit">🚪 Exit</button>
+    </div>
+    <div class="tgrid" id="t-kpis"></div>
+    <div class="legend"><span class="c-g">80%+ mastered</span><span class="c-y">50–79% partly</span><span class="c-r">below 50%</span><span style="background:#fff">– not tried</span></div>
+    <div class="card" style="padding:14px"><b>Objectives (share of students with 80%+)</b><div class="objbars" id="t-bars"></div></div>
+    <div style="height:14px"></div>
+    <div class="tablebox"><table id="t-table"></table></div>
+  </div>
+</section>
+
+<!-- MODALS -->
+<div class="modal" id="mod-mode"><div class="card"><h2 style="margin:0">How do you want to play?</h2><div id="mode-level" style="font-weight:700;color:#7a5a2a"></div>
+  <div class="modes">
+    <button class="modebtn" data-mode="balloon"><span class="ic">🎈</span><span><b>Balloon Pop</b><small>Pop the balloon with the right answer!</small></span></button>
+    <button class="modebtn" data-mode="race"><span class="ic">🏎️</span><span><b>Kart Race</b><small>Right answers make your kart zoom past the others!</small></span></button>
+    <button class="modebtn" data-mode="run"><span class="ic">🏃</span><span><b>Treasure Run</b><small>Run through the right door and grab the coins!</small></span></button>
+    <button class="modebtn" data-mode="classic"><span class="ic">📝</span><span><b>Classic</b><small>Quick practice, straight to the questions.</small></span></button>
+  </div><button class="link" data-close>Cancel</button></div></div>
+<div class="modal" id="mod-shop"><div class="card" style="max-width:620px"><h2 style="margin:0">🛒 Shop <span class="pill" style="display:inline-flex;font-size:1rem">🪙 <span id="shop-coins">0</span></span></h2>
+  <p style="margin:6px 0;font-weight:600">Spend your coins on new heroes and karts!</p>
+  <div class="shoptabs"><button class="btn sm" data-shop="avatar">🧒 Heroes</button><button class="btn sm ghost" data-shop="kart">🏎️ Karts</button></div>
+  <div class="shopgrid" id="shop-grid"></div><div class="msg" id="m-shop"></div><button class="btn big" data-close>Close</button></div></div>
+<div class="modal" id="mod-mock"><div class="card"><h2 style="margin-top:0">📝 Nafes practice test</h2>
+  <p style="font-weight:600">20 questions from all the levels · 25 minutes · no hints.<br>You will see your answers and your level at the end.</p>
+  <button class="btn big" id="b-mock-go">Start the test ⏱️</button><button class="link" data-close>Cancel</button></div></div>
+<div class="modal" id="mod-cert"><div class="card" style="max-width:640px"><div id="cert-view"></div><div id="cert-actions"></div><button class="btn big ghost" data-close>Close</button></div></div>
+<div class="modal" id="mod-top"><div class="card"><h2 style="margin-top:0">🏆 Top 5</h2><div id="top-list">Loading…</div><button class="btn big" data-close>Close</button></div></div>
+<div class="modal" id="mod-teacher"><div class="card"><h2 style="margin-top:0">👩‍🏫 Teacher login</h2><form id="f-teacher"><label for="t-pass">Teacher password</label><input id="t-pass" type="password" required><button class="btn big" type="submit">Open dashboard</button><div class="msg" id="m-teacher"></div></form><button class="link" data-close>Cancel</button></div></div>
+<div class="modal" id="mod-reset"><div class="card"><h2 style="margin-top:0">🔑 New password</h2><p id="reset-who"></p><form id="f-reset"><label for="reset-pass">New password for the student</label><input id="reset-pass" required minlength="4" maxlength="30"><button class="btn big" type="submit">Save</button><div class="msg" id="m-reset"></div></form><button class="link" data-close>Cancel</button></div></div>
+
+<button class="icon-btn fs" id="b-fs" title="Full screen">⛶</button>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="questions.js"></script>
+<script>
+(function(){
+"use strict";
+const CFG = window.APP_CONFIG || {};
+const DATA = window.QUEST_DATA;
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const OBJ = {}; DATA.objectives.forEach(o => OBJ[o.id] = o);
+const WORLD = {}; DATA.worlds.forEach(w => WORLD[w.id] = w);
+const QBYID = {}; Object.keys(DATA.questions).forEach(k => DATA.questions[k].forEach(q => { q.obj = k; QBYID[q.id] = q; }));
+const GAS = !!(window.google && google.script && google.script.run);
+const DEMO = !GAS && !CFG.API_URL;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- texts ---------- */
+$("#t-dept").textContent = CFG.DEPARTMENT || "";
+$("#t-school").textContent = CFG.SCHOOL_NAME || "";
+$("#t-title").textContent = CFG.APP_TITLE || "Nafes Math Quest";
+$("#t-sub").textContent = CFG.APP_SUBTITLE || "";
+document.title = (CFG.APP_TITLE || "Nafes Math Quest") + " – " + (CFG.APP_SUBTITLE || "");
+(CFG.CLASSES || []).forEach(c => { const o = document.createElement("option"); o.textContent = c; $("#l-cls").appendChild(o); });
+if (DEMO) $("#demo-note").style.display = "block";
+
+/* ---------- grading (same rules as Code.gs) ---------- */
+const BOSS_HP = 6, BOSS_MAX = 8, BOSS_LIVES = 3, QUIZ_LEN = 5, MOCK_LEN = 20, MOCK_MIN = 25;
+const ITEMS = [
+  { id: "a1", type: "avatar", icon: "🧒", name: "Explorer", price: 0 }, { id: "a2", type: "avatar", icon: "👧", name: "Adventurer", price: 0 },
+  { id: "a3", type: "avatar", icon: "🦸", name: "Super Hero", price: 60 }, { id: "a4", type: "avatar", icon: "🧙", name: "Math Wizard", price: 80 },
+  { id: "a5", type: "avatar", icon: "🥷", name: "Ninja", price: 100 }, { id: "a6", type: "avatar", icon: "🧑‍🚀", name: "Astronaut", price: 120 },
+  { id: "a7", type: "avatar", icon: "🦁", name: "Lion", price: 150 }, { id: "a8", type: "avatar", icon: "🐼", name: "Panda", price: 150 },
+  { id: "a9", type: "avatar", icon: "🦄", name: "Unicorn", price: 200 },
+  { id: "k1", type: "kart", icon: "🏎️", name: "Racer", price: 0 }, { id: "k2", type: "kart", icon: "🚜", name: "Tractor", price: 60 },
+  { id: "k3", type: "kart", icon: "🚒", name: "Fire Truck", price: 80 }, { id: "k4", type: "kart", icon: "🚀", name: "Rocket", price: 150 },
+  { id: "k5", type: "kart", icon: "🛸", name: "UFO", price: 250 }
+];
+const ITEM = {}; ITEMS.forEach(i => ITEM[i.id] = i);
+function itemsOf(p){ const it = (p && p.items) || {}; return { owned: it.owned || [], avatar: it.avatar || "a1", kart: it.kart || "k1" }; }
+const myIcon = t => ITEM[itemsOf(S.profile)[t]].icon;
+function grade(obj, answers, mistakes){
+  let ids; const boss = obj.indexOf("BOSS-") === 0;
+  if (obj === "REVIEW") ids = Object.keys(answers).filter(id => mistakes.indexOf(id) > -1 && QBYID[id]);
+  else if (boss) { const lv = DATA.objectives.filter(o => o.world === obj.slice(5)).map(o => o.id); if (!lv.length) throw new Error("Unknown level"); ids = Object.keys(answers).filter(id => QBYID[id] && lv.indexOf(QBYID[id].obj) > -1).slice(0, BOSS_MAX); }
+  else if (obj === "MOCK") ids = Object.keys(answers).filter(id => QBYID[id]).slice(0, MOCK_LEN);
+  else { if (!DATA.questions[obj]) throw new Error("Unknown level"); ids = Object.keys(answers).filter(id => QBYID[id] && QBYID[id].obj === obj).slice(0, QUIZ_LEN); if (ids.length < QUIZ_LEN) throw new Error("Please answer all the questions."); }
+  if (!ids.length) throw new Error("No answers");
+  let correct = 0; const wrong = [], right = [];
+  ids.forEach(id => { if (Number(answers[id]) === QBYID[id].a) { correct++; right.push(id); } else wrong.push(id); });
+  const total = ids.length, pct = Math.round(correct * 100 / total);
+  const review = obj === "REVIEW";
+  const stars = (review || obj === "MOCK") ? 0 : boss ? (correct >= BOSS_HP ? Math.max(1, 3 - (total - correct)) : 0) : (pct === 100 ? 3 : pct >= 80 ? 2 : pct >= 60 ? 1 : 0);
+  const won = boss && stars > 0;
+  const xp = correct * (review ? 5 : 10) + (won ? 30 : 0);
+  const coins = correct * (review ? 2 : 5) + (stars === 3 ? 10 : 0) + (won ? 20 : 0);
+  return { correct, total, pct, stars, xp, coins, wrong, right };
+}
+
+/* ---------- demo backend (localStorage) ---------- */
+const DB_KEY = "nmq_demo_db";
+function dbLoad(){ try { return JSON.parse(localStorage.getItem(DB_KEY)) || { students: {}, attempts: [] }; } catch(e){ return { students: {}, attempts: [] }; } }
+function dbSave(db){ try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch(e){} }
+async function sha(s){
+  if (window.crypto && crypto.subtle) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join(""); }
+  let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return "x" + h;
+}
+const keyOf = n => String(n || "").trim().replace(/\s+/g, " ").toLowerCase();
+function profileOf(st){ const best = st.best || {}; let stars = 0; Object.keys(best).forEach(k => stars += best[k].stars || 0); return { name: st.name, cls: st.cls, xp: st.xp, coins: st.coins, stars, best, mistakes: st.mistakes || [], items: st.items || {} }; }
+function shopAction(st, kind, id){
+  const it = ITEM[id]; if (!it) throw new Error("Unknown item");
+  const items = itemsOf(st), owned = it.price === 0 || items.owned.indexOf(id) > -1;
+  if (kind === "buy") { if (owned) throw new Error("You already have this."); if ((st.coins || 0) < it.price) throw new Error("Not enough coins. Play more to earn coins!"); st.coins -= it.price; items.owned.push(id); }
+  else if (!owned) throw new Error("Buy it first.");
+  items[it.type] = id; st.items = items;
+}
+const local = {
+  async register(d){ const db = dbLoad(), k = keyOf(d.name); if (!k || k.length < 2) throw new Error("Please write your full name."); if (db.students[k]) throw new Error("This name already has an account. Choose 'I have an account'."); const salt = Math.random().toString(36).slice(2); db.students[k] = { name: d.name.trim().replace(/\s+/g, " "), cls: d.cls, salt, hash: await sha(salt + d.pass), xp: 0, coins: 0, best: {}, mistakes: [] }; dbSave(db); return { token: "demo:" + k, profile: profileOf(db.students[k]) }; },
+  async login(d){ const db = dbLoad(), st = db.students[keyOf(d.name)]; if (!st || st.hash !== await sha(st.salt + d.pass)) throw new Error("Name or password is wrong."); return { token: "demo:" + keyOf(d.name), profile: profileOf(st) }; },
+  async submit(d){ const db = dbLoad(), k = String(d.token).slice(5), st = db.students[k]; if (!st) throw new Error("Please log in again."); const r = grade(d.obj, d.answers, st.mistakes || []); applyResult(st, d.obj, r); db.attempts.push({ t: Date.now(), k, obj: d.obj, c: r.correct, n: r.total }); dbSave(db); return { result: r, profile: profileOf(st) }; },
+  async leaderboard(){ const db = dbLoad(); return { top: Object.values(db.students).map(profileOf).sort((a, b) => b.xp - a.xp).slice(0, 5) }; },
+  async buy(d){ const db = dbLoad(), st = db.students[String(d.token).slice(5)]; if (!st) throw new Error("Please log in again."); shopAction(st, "buy", d.item); dbSave(db); return { profile: profileOf(st) }; },
+  async equip(d){ const db = dbLoad(), st = db.students[String(d.token).slice(5)]; if (!st) throw new Error("Please log in again."); shopAction(st, "equip", d.item); dbSave(db); return { profile: profileOf(st) }; },
+  async teacherLogin(d){ if (d.pass !== (CFG.DEMO_TEACHER_PASSWORD || "1234")) throw new Error("Wrong password."); return { token: "demo-teacher" }; },
+  async teacherData(){ const db = dbLoad(); return { students: Object.values(db.students).map(st => Object.assign(profileOf(st), { attempts: db.attempts.filter(a => a.k === keyOf(st.name)).length })), sheetUrl: "" }; },
+  async resetPassword(d){ const db = dbLoad(), st = db.students[keyOf(d.name)]; if (!st) throw new Error("Student not found."); st.salt = Math.random().toString(36).slice(2); st.hash = await sha(st.salt + d.newPass); dbSave(db); return {}; }
+};
+function applyResult(st, obj, r){
+  st.xp = (st.xp || 0) + r.xp; st.coins = (st.coins || 0) + r.coins;
+  const m = new Set(st.mistakes || []); r.wrong.forEach(id => m.add(id)); r.right.forEach(id => m.delete(id)); st.mistakes = Array.from(m);
+  if (obj !== "REVIEW") { st.best = st.best || {}; const b = st.best[obj] || { stars: 0, pct: 0 }; st.best[obj] = { stars: Math.max(b.stars, r.stars), pct: Math.max(b.pct, r.pct) }; }
+}
+
+/* ---------- real backend (Apps Script) ---------- */
+async function remote(action, data){
+  const res = await fetch(CFG.API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action }, data)) });
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error || "Server error");
+  return j;
+}
+function gasCall(action, data){
+  return new Promise((resolve, reject) => google.script.run
+    .withSuccessHandler(txt => { let j; try { j = JSON.parse(txt); } catch(e){ return reject(new Error("Server error")); } j.ok ? resolve(j) : reject(new Error(j.error || "Server error")); })
+    .withFailureHandler(err => reject(new Error((err && err.message) || "Connection error")))
+    .api(action, data));
+}
+const api = (action, data) => GAS ? gasCall(action, data || {}) : DEMO ? local[action](data || {}) : remote(action, data || {});
+
+/* ---------- session ---------- */
+const S = { token: null, profile: null, sound: true, tToken: null };
+try { S.sound = localStorage.getItem("nmq_sound") !== "0"; } catch(e){}
+function saveSession(){ try { sessionStorage.setItem("nmq_s", JSON.stringify({ token: S.token, profile: S.profile })); } catch(e){} }
+function show(id){ $$(".screen").forEach(s => s.classList.remove("on")); $(id).classList.add("on"); window.scrollTo({ top: 0, behavior: "instant" }); }
+function toast(t){ const el = $("#toast"); el.textContent = t; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = "none", 2600); }
+
+/* ---------- sound ---------- */
+let AC = null;
+function beep(notes){ if (!S.sound) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); let t = AC.currentTime; notes.forEach(([f, d, type]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || "triangle"; o.frequency.value = f; g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d); t += d * .8; }); } catch(e){} }
+const SND = { ok: () => beep([[660, .12], [990, .2]]), no: () => beep([[220, .25, "sawtooth"]]), win: () => beep([[523, .15], [659, .15], [784, .15], [1047, .35]]), tap: () => beep([[500, .05]]) };
+function syncSound(){ $$(".snd").forEach(b => b.textContent = S.sound ? "🔊" : "🔇"); }
+$$(".snd").forEach(b => b.onclick = () => { S.sound = !S.sound; try { localStorage.setItem("nmq_sound", S.sound ? "1" : "0"); } catch(e){} syncSound(); if (!S.sound && window.speechSynthesis) speechSynthesis.cancel(); });
+syncSound();
+function speak(t){ if (!window.speechSynthesis) { toast("Read aloud is not supported on this device."); return; } speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/[◻?]/g, " blank ").replace(/−/g, " minus ").replace(/×/g, " times ")); u.lang = "en-US"; u.rate = .9; speechSynthesis.speak(u); }
+
+/* ---------- login ---------- */
+let mode = "in";
+$$(".tabs button").forEach(b => b.onclick = () => { mode = b.dataset.tab; $$(".tabs button").forEach(x => x.classList.toggle("on", x === b)); $("#cls-row").style.display = $("#pass2-row").style.display = mode === "new" ? "block" : "none"; $("#m-login").textContent = ""; });
+$("#f-login").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("#l-name").value.trim(), pass = $("#l-pass").value;
+  const msg = $("#m-login"); msg.textContent = "";
+  if (name.length < 2) return msg.textContent = "Please write your name.";
+  if (pass.length < 4) return msg.textContent = "Password must be at least 4 letters or numbers.";
+  if (mode === "new" && pass !== $("#l-pass2").value) return msg.textContent = "The two passwords are not the same.";
+  const f = $("#f-login"); f.classList.add("loading");
+  try {
+    const r = await api(mode === "new" ? "register" : "login", { name, pass, cls: $("#l-cls").value });
+    S.token = r.token; S.profile = r.profile; saveSession(); SND.win(); openMap();
+    $("#l-pass").value = $("#l-pass2").value = "";
+  } catch(err){ msg.textContent = err.message; SND.no(); }
+  f.classList.remove("loading");
+};
+$("#b-logout").onclick = () => { S.token = S.profile = null; try { sessionStorage.removeItem("nmq_s"); } catch(e){} show("#s-login"); };
+
+/* ---------- map ---------- */
+function isOpen(obj){
+  if (CFG.LOCK_LEVELS === false) return true;
+  const list = DATA.objectives.filter(o => o.world === OBJ[obj].world), i = list.findIndex(o => o.id === obj);
+  if (i <= 0) return true;
+  const b = S.profile.best[list[i - 1].id]; return !!(b && b.stars >= 1);
+}
+function starStr(n){ return "⭐".repeat(n) + "☆".repeat(3 - n); }
+/* ---------- island map ---------- */
+const MAP_W = 760, ISL_H = 640;
+const DECOR = {
+  W1: [["🌴", -.78, -.35, 70], ["🌴", .8, .1, 62], ["⛵", 1.25, .55, 50], ["🐚", -.5, .55, 34], ["🔢", .55, -.62, 46]],
+  W2: [["🌳", -.82, -.2, 78], ["🌲", .82, -.45, 74], ["🍄", .6, .45, 40], ["🌳", -.55, .55, 60], ["🦋", .2, -.75, 34]],
+  W3: [["🏰", .62, -.42, 110], ["🔺", -.75, .2, 44], ["🟦", -.6, -.55, 38], ["🚩", .95, .35, 40]],
+  W4: [["🏪", -.7, -.4, 90], ["⏰", .78, -.2, 52], ["📏", .7, .5, 46], ["🛒", -.6, .5, 50], ["💰", .15, -.75, 40]]
+};
+function rnd(seed){ let x = Math.sin(seed) * 10000; return x - Math.floor(x); }
+function blobPath(cx, cy, rx, ry, seed, k){
+  const n = 16, pts = [];
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, j = 1 + (rnd(seed + i * 7.1) - .5) * (k || .22); pts.push([cx + Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j]); }
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  let d = "M" + mid(pts[n - 1], pts[0]).map(v => v.toFixed(1)).join(" ");
+  for (let i = 0; i < n; i++) { const p = pts[i], m = mid(p, pts[(i + 1) % n]); d += " Q" + p[0].toFixed(1) + " " + p[1].toFixed(1) + " " + m[0].toFixed(1) + " " + m[1].toFixed(1); }
+  return d + "Z";
+}
+function smooth(pts){
+  if (pts.length < 2) return "";
+  let d = "M" + pts[0][0] + " " + pts[0][1];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += " C" + c1.map(v => v.toFixed(1)).join(" ") + " " + c2.map(v => v.toFixed(1)).join(" ") + " " + p2[0] + " " + p2[1];
+  }
+  return d;
+}
+function buildMapModel(){
+  const worlds = DATA.worlds, H = worlds.length * ISL_H + 140, isl = [], nodes = [];
+  worlds.forEach((w, k) => {
+    const objs = DATA.objectives.filter(o => o.world === w.id), list = objs.map(o => ({ type: "level", o, w })).concat(w.boss ? [{ type: "boss", w, objs }] : []);
+    const cx = k % 2 ? 420 : 340, cy = H - 90 - ISL_H / 2 - k * ISL_H, rx = 300, ry = 245;
+    isl.push({ w, cx, cy, rx, ry, k });
+    const m = list.length, xs = [-.5, .1, .55, .05, -.5, .3, .6];
+    list.forEach((it, i) => {
+      const t = m === 1 ? .5 : i / (m - 1);
+      const y = cy + ry * .62 - t * ry * 1.3;
+      const x = cx + rx * (k % 2 ? -1 : 1) * xs[i % xs.length] * .9;
+      nodes.push(Object.assign(it, { x: Math.round(x), y: Math.round(y), k }));
+    });
+  });
+  return { H, isl, nodes };
+}
+function mapSVG(M){
+  const H = M.H; let g = "";
+  g += `<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b9fd6"/><stop offset="1" stop-color="#0e6aa6"/></linearGradient>
+  <pattern id="wave" width="90" height="46" patternUnits="userSpaceOnUse"><path d="M8 24 q12 -9 24 0 t24 0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><path d="M52 6 q8 -6 16 0" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="2.5" stroke-linecap="round"/></pattern>
+  <radialGradient id="grass" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#8fe36b"/><stop offset=".7" stop-color="#4fbf4a"/><stop offset="1" stop-color="#2f9440"/></radialGradient>
+  <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7b5a"/><stop offset="1" stop-color="#5e4630"/></linearGradient>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-opacity=".35"/></filter></defs>`;
+  g += `<rect width="${MAP_W}" height="${H}" fill="url(#sea)"/><rect width="${MAP_W}" height="${H}" fill="url(#wave)"/>`;
+  M.isl.forEach(I => {
+    const s = I.k * 31 + 5;
+    g += `<path d="${blobPath(I.cx, I.cy + 26, I.rx * 1.08, I.ry * 1.06, s, .2)}" fill="#ffffff" opacity=".25"/>`;
+    g += `<path d="${blobPath(I.cx, I.cy + 30, I.rx, I.ry, s, .2)}" fill="url(#rock)" stroke="#3e2c1c" stroke-width="3"/>`;
+    g += `<path d="${blobPath(I.cx, I.cy, I.rx, I.ry, s, .2)}" fill="#f3d79c"/>`;
+    g += `<path d="${blobPath(I.cx, I.cy - 6, I.rx * .93, I.ry * .9, s, .2)}" fill="url(#grass)"/>`;
+    (DECOR[I.w.id] || []).forEach(([e, dx, dy, fs]) => { g += `<text x="${(I.cx + dx * I.rx).toFixed(0)}" y="${(I.cy + dy * I.ry).toFixed(0)}" font-size="${fs}" text-anchor="middle" filter="url(#sh)">${e}</text>`; });
+  });
+  for (let i = 0; i < 9; i++) { const x = rnd(i * 3.3) * MAP_W, y = rnd(i * 5.7 + 1) * H; g += `<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="${30 + rnd(i) * 26}" opacity=".9">${i % 3 ? "☁️" : "🐟"}</text>`; }
+  const pts = M.nodes.map(n => [n.x, n.y]);
+  g += `<path d="${smooth(pts)}" fill="none" stroke="#9c6a2f" stroke-width="34" stroke-linecap="round" filter="url(#sh)"/>`;
+  g += `<path d="${smooth(pts)}" fill="none" stroke="#f0c97e" stroke-width="25" stroke-linecap="round"/>`;
+  g += `<path d="${smooth(pts)}" fill="none" stroke="#d7a85f" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>`;
+  for (let i = 0; i < M.nodes.length - 1; i++) {
+    if (M.nodes[i].k === M.nodes[i + 1].k) continue;
+    const seg = smooth([pts[i - 1] || pts[i], pts[i], pts[i + 1], pts[i + 2] || pts[i + 1]].slice(1, 3));
+    g += `<path d="${seg}" fill="none" stroke="#6b4220" stroke-width="36" stroke-linecap="butt"/><path d="${seg}" fill="none" stroke="#b77b3c" stroke-width="30" stroke-dasharray="7 4"/>`;
+  }
+  return `<svg viewBox="0 0 ${MAP_W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${g}</svg>`;
+}
+function openMap(){
+  const p = S.profile;
+  $("#u-name").textContent = p.name;
+  $("#u-cls").textContent = p.cls ? "Class " + p.cls : "";
+  $("#u-stars").textContent = p.stars; $("#u-xp").textContent = p.xp; $("#u-coins").textContent = p.coins;
+  $("#u-mist").textContent = (p.mistakes || []).length;
+  $("#u-av").textContent = myIcon("avatar");
+  $("#m-title").textContent = (CFG.APP_TITLE || "") + " · " + (CFG.APP_SUBTITLE || "");
+  $("#m-dept").textContent = CFG.DEPARTMENT || "";
+  if (CFG.BG_IMAGE) { $("#s-map").classList.add("bgimg"); $("#s-map").style.backgroundImage = `linear-gradient(#0006,#0006),url("${CFG.BG_IMAGE}")`; }
+  const M = buildMapModel(), map = $("#map");
+  map.innerHTML = mapSVG(M);
+  const pos = (x, y) => `left:${(x / MAP_W * 100).toFixed(3)}%;top:${(y / M.H * 100).toFixed(3)}%`;
+  M.isl.forEach(I => { const sg = document.createElement("div"); sg.className = "wsign"; sg.style.cssText = pos(I.cx + (I.k % 2 ? -I.rx * .5 : I.rx * .5), I.cy + I.ry * .98); sg.innerHTML = `${I.w.icon} ${esc(I.w.name)}<small>${esc(I.w.domain)}</small>`; map.appendChild(sg); });
+  let n = 0, cur = null;
+  M.nodes.forEach(nd => {
+    const btn = document.createElement("button");
+    if (nd.type === "level") {
+      n++; const o = nd.o, b = p.best[o.id], open = isOpen(o.id);
+      btn.className = "mnode level" + (open ? "" : " locked");
+      btn.innerHTML = `<span class="st">${b ? starStr(b.stars) : ""}</span><span class="disc">${open ? n : "🔒"}</span><span class="lab">${esc(o.title)}</span>`;
+      btn.title = o.outcome;
+      btn.onclick = () => { if (!open) { toast("Get 1 star in the level before to open this one."); SND.no(); return; } SND.tap(); pickMode(o.id); };
+      if (open && !cur && !(b && b.stars >= 1)) cur = nd;
+      nd.open = open;
+    } else {
+      const w = nd.w, bid = "BOSS-" + w.id, bb = p.best[bid], bopen = CFG.LOCK_LEVELS === false || nd.objs.every(o => p.best[o.id] && p.best[o.id].stars >= 1);
+      btn.className = "mnode level bosslv" + (bopen ? "" : " locked");
+      btn.innerHTML = `<span class="st">${bb ? starStr(bb.stars) : ""}</span><span class="disc">${w.boss.icon}</span><span class="lab">Boss: ${esc(w.boss.name)}</span>`;
+      btn.title = "Questions from the whole " + w.name;
+      btn.onclick = () => { if (!bopen) { toast("Get at least 1 star in every level of " + w.name + " to fight the boss!"); SND.no(); return; } SND.tap(); startQuiz(bid, "boss"); };
+      if (bopen && !cur && !(bb && bb.stars >= 1)) cur = nd;
+      nd.open = bopen;
+    }
+    btn.style.cssText = pos(nd.x, nd.y);
+    map.appendChild(btn); nd.el = btn;
+  });
+  if (!cur) cur = M.nodes.filter(x => x.open).pop() || M.nodes[0];
+  cur.el.classList.add("cur");
+  const hero = document.createElement("div"); hero.className = "hero-on-map"; hero.textContent = myIcon("avatar");
+  hero.style.cssText = pos(cur.x + (cur.x > MAP_W / 2 ? -70 : 70), cur.y + 20); map.appendChild(hero);
+  show("#s-map");
+  const jump = () => { if (!$("#s-map").classList.contains("on")) return; const r = cur.el.getBoundingClientRect(); window.scrollTo({ top: window.scrollY + r.top - window.innerHeight * .5, behavior: "smooth" }); };
+  setTimeout(jump, 80); $("#b-jump").onclick = jump;
+}
+
+/* ---------- mode picker ---------- */
+let pickFor = null;
+function pickMode(obj){
+  pickFor = obj; $("#mode-level").textContent = OBJ[obj].title;
+  let last = "balloon"; try { last = localStorage.getItem("nmq_mode") || "balloon"; } catch(e){}
+  $$(".modebtn").forEach(b => b.classList.toggle("last", b.dataset.mode === last));
+  $("#mod-mode").classList.add("on");
+}
+$$(".modebtn").forEach(b => b.onclick = () => { try { localStorage.setItem("nmq_mode", b.dataset.mode); } catch(e){} $("#mod-mode").classList.remove("on"); startQuiz(pickFor, b.dataset.mode); });
+
+/* ---------- game scenes ---------- */
+const G = {
+  setup(){
+    const sc = $("#scene"); clearInterval(Q.timer); sc.className = "scene"; sc.innerHTML = "";
+    const box = $("#q-choices"); box.className = "choices" + (Q.mode === "balloon" ? " balloons" : Q.mode === "run" ? " doors" : "");
+    if (Q.mode === "race") {
+      sc.classList.add("on");
+      sc.innerHTML = `<div class="track"><div class="lane"><small>YOU</small><span class="kart me" id="k0">${myIcon("kart")}</span></div><div class="lane"><span class="kart" id="k1">🚙</span></div><div class="lane"><span class="kart" id="k2">🚓</span></div><div class="finish">🏁</div><span class="place" id="place">1st</span></div>`;
+      Q.pos = [0, 0, 0]; const n = Q.list.length;
+      Q.speed = [0, 100 / (n * 15), 100 / (n * 20)];
+      Q.timer = setInterval(() => { if (Q.done) return; for (let k = 1; k < 3; k++) Q.pos[k] = Math.min(97, Q.pos[k] + Q.speed[k] * .25); G.drawRace(); }, 250);
+      G.drawRace();
+    } else if (Q.mode === "run") {
+      sc.classList.add("on");
+      sc.innerHTML = `<div class="runway"><span class="cloud">☁️</span><span class="cloud" style="animation-delay:-6s;top:40px">☁️</span><div class="ground"></div><span class="obst" id="obst">🪨</span><span class="runner go" id="runner">${myIcon("avatar")}</span><span class="pick" id="pick">🪙+5</span><div class="hud">🪙 <span id="run-c">0</span></div></div>`;
+      Q.runCoins = 0;
+    } else if (Q.mode === "boss") {
+      const w = WORLD[Q.obj.slice(5)]; sc.classList.add("on");
+      sc.innerHTML = `<div class="arena"><div class="hero">${myIcon("avatar")}<div class="hearts" id="hearts"></div></div><div class="vs">⚔️</div><div class="bossbox"><span class="boss" id="boss">${w.boss.icon}</span><div class="hp"><i id="hp"></i></div>${esc(w.boss.name)}</div><span class="shot" id="shot">⭐</span></div>`;
+      Q.hits = 0; Q.wrongs = 0; G.drawBoss();
+    }
+  },
+  drawRace(){
+    for (let k = 0; k < 3; k++) { const el = $("#k" + k); if (el) el.style.left = (Q.pos[k] * .9) + "%"; }
+    const place = 1 + Q.pos.slice(1).filter(x => x > Q.pos[0]).length; const pl = $("#place"); if (pl) pl.textContent = ["1st", "2nd", "3rd"][place - 1];
+    Q.place = place;
+  },
+  drawBoss(){
+    $("#hearts").textContent = "❤️".repeat(BOSS_LIVES - Q.wrongs) + "🖤".repeat(Q.wrongs);
+    $("#hp").style.width = ((BOSS_HP - Q.hits) / BOSS_HP * 100) + "%";
+  },
+  anim(id, cls){ const el = $(id); if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); },
+  answer(ok, btn){
+    if (Q.mode === "balloon") { btn.classList.add("popped"); if (ok) burst(8); }
+    else if (Q.mode === "race") { if (ok) { Q.pos[0] = Math.min(100, Q.pos[0] + 100 / Q.list.length); G.anim("#k0", "boost"); } G.drawRace(); }
+    else if (Q.mode === "run") {
+      $("#runner").classList.remove("go");
+      if (ok) { Q.runCoins += 5; $("#run-c").textContent = Q.runCoins; G.anim("#runner", "jump"); G.anim("#pick", "show"); }
+      else { $("#obst").style.display = "block"; G.anim("#runner", "trip"); }
+      setTimeout(() => { const o = $("#obst"); if (o) o.style.display = "none"; const r = $("#runner"); if (r) r.classList.add("go"); }, 900);
+    }
+    else if (Q.mode === "boss") {
+      if (ok) { Q.hits++; G.anim("#shot", "fly"); setTimeout(() => { G.anim("#boss", "hit"); G.drawBoss(); if (Q.hits >= BOSS_HP) { $("#boss").classList.add("dead"); burst(20); } }, 450); }
+      else { Q.wrongs++; G.anim("#boss", "atk"); setTimeout(() => { G.anim("#scene", "shake"); G.drawBoss(); }, 300); }
+    }
+  },
+  over(){ return Q.mode === "boss" && (Q.hits >= BOSS_HP || Q.wrongs >= BOSS_LIVES); },
+  extra(){
+    if (Q.mode === "race") return ["🥇 You won the race!", "🥈 You finished 2nd!", "🥉 You finished 3rd!"][(Q.place || 1) - 1];
+    if (Q.mode === "run") return "🪙 You grabbed " + Q.runCoins + " treasure coins!";
+    if (Q.mode === "boss") return Q.hits >= BOSS_HP ? "🏆 You beat " + WORLD[Q.obj.slice(5)].boss.name + "!" : "💪 The boss won this time. Try again!";
+    return "";
+  },
+  stop(){ clearInterval(Q.timer); }
+};
+
+/* ---------- quiz ---------- */
+const Q = { obj: null, mode: "classic", list: [], i: 0, answers: {}, streak: 0, done: false, log: [] };
+const CHEERS = ["Great job!", "Super!", "You're a star!", "Brilliant!", "Keep going!", "Wow!"];
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startQuiz(obj, mode){
+  Q.finished = false; Q.obj = obj; Q.mode = mode || "classic"; Q.i = 0; Q.answers = {}; Q.streak = 0; Q.log = []; Q.done = false;
+  let qs;
+  if (obj === "REVIEW") qs = (S.profile.mistakes || []).map(id => QBYID[id]).filter(Boolean);
+  else if (obj.indexOf("BOSS-") === 0) qs = shuffle(DATA.objectives.filter(o => o.world === obj.slice(5)).reduce((a, o) => a.concat(DATA.questions[o.id]), [])).slice(0, BOSS_MAX);
+  else if (obj === "MOCK") { const one = DATA.objectives.map(o => shuffle(DATA.questions[o.id])[0]); const rest = shuffle(Object.values(QBYID).filter(q => one.indexOf(q) < 0)).slice(0, MOCK_LEN - one.length); qs = one.concat(rest); }
+  else qs = shuffle(DATA.questions[obj]).slice(0, QUIZ_LEN);
+  if (!qs.length) { toast("No mistakes to practice. Well done! 🎉"); return; }
+  Q.list = shuffle(qs).map(q => ({ q, order: shuffle(q.c.map((_, k) => k)) }));
+  show("#s-quiz"); G.setup(); renderQ();
+  const mock = Q.mode === "mock";
+  $("#q-time-pill").style.display = mock ? "flex" : "none"; $("#q-streak-pill").style.display = mock ? "none" : "flex";
+  if (mock) { Q.deadline = Date.now() + MOCK_MIN * 60000; Q.timer = setInterval(() => { const left = Math.max(0, Q.deadline - Date.now()), m = Math.floor(left / 60000), sec = Math.floor(left % 60000 / 1000); $("#q-time").textContent = m + ":" + String(sec).padStart(2, "0"); if (!left) { clearInterval(Q.timer); toast("⏰ Time is up!"); finishQuiz(); } }, 500); }
+}
+function renderQ(){
+  const { q, order } = Q.list[Q.i], o = OBJ[q.obj], w = WORLD[o.world];
+  Q.done = false;
+  $("#q-prog").style.width = (Q.i / Q.list.length * 100) + "%";
+  $("#q-count").textContent = (Q.i + 1) + " / " + Q.list.length;
+  $("#q-streak").textContent = Q.streak;
+  $("#q-tag").textContent = Q.mode === "mock" ? "Nafes practice test" : (Q.obj === "REVIEW" ? "Mistakes review · " : Q.mode === "boss" ? "Boss battle · " : "") + o.title; $("#q-tag").style.background = w.color;
+  $("#q-text").textContent = q.q;
+  $("#q-vis").innerHTML = q.v || ""; $("#q-vis").style.display = q.v ? "flex" : "none";
+  const intro = { balloon: "Pop the balloon with the right answer!", race: "Answer right to zoom ahead!", run: "Run through the right door!", boss: "Hit the boss with right answers! You have 3 hearts." };
+  $("#q-coach").textContent = Q.i === 0 ? (intro[Q.mode] || "Read carefully. You can do it!") : CHEERS[Math.floor(Math.random() * CHEERS.length)];
+  $("#q-hint").style.display = "none"; $("#q-fb").className = "feedback"; $("#b-next").style.display = "none"; $("#b-hint").disabled = false;
+  $("#b-hint").style.display = Q.mode === "mock" ? "none" : "inline-flex";
+  if (Q.mode === "mock") $("#q-coach").textContent = "Practice test: no hints. Read carefully and do your best!";
+  const box = $("#q-choices"); box.innerHTML = "";
+  order.forEach(k => {
+    const b = document.createElement("button"); b.className = "choice"; b.textContent = q.c[k];
+    b.onclick = () => choose(k, b); box.appendChild(b);
+  });
+}
+function choose(k, btn){
+  if (Q.done) return;
+  const { q, order } = Q.list[Q.i], ok = k === q.a;
+  if (Q.mode === "mock") {
+    Q.answers[q.id] = k; Q.log = Q.log.filter(x => x.q !== q); Q.log.push({ q, k, ok }); SND.tap();
+    $$("#q-choices .choice").forEach(b => b.classList.toggle("sel", b === btn));
+    $("#b-next").style.display = "inline-flex"; $("#b-next").textContent = Q.i === Q.list.length - 1 ? "Finish 🏁" : "Next ➜";
+    return;
+  }
+  Q.done = true;
+  Q.answers[q.id] = k; Q.log.push({ q, k, ok });
+  $$("#q-choices .choice").forEach((b, idx) => { b.disabled = true; if (order[idx] === q.a) b.classList.add("ok"); });
+  const fb = $("#q-fb");
+  if (ok) { btn.classList.add("ok"); Q.streak++; SND.ok(); fb.className = "feedback ok"; fb.innerHTML = "✅ Correct! " + esc(q.e); $("#q-coach").textContent = Q.streak >= 3 ? "🔥 " + Q.streak + " in a row!" : CHEERS[Q.i % CHEERS.length]; if (Q.streak >= 3) burst(6); }
+  else { btn.classList.add("no"); Q.streak = 0; SND.no(); fb.className = "feedback no"; fb.innerHTML = "❌ The answer is <b>" + esc(q.c[q.a]) + "</b>. " + esc(q.e); $("#q-coach").textContent = "That's OK. Mistakes help us learn!"; }
+  $("#q-streak").textContent = Q.streak;
+  G.answer(ok, btn);
+  $("#b-next").style.display = "inline-flex"; $("#b-next").textContent = (Q.i === Q.list.length - 1 || G.over()) ? "Finish 🏁" : "Next ➜";
+  $("#b-next").focus();
+}
+$("#b-next").onclick = () => { if (window.speechSynthesis) speechSynthesis.cancel(); if (Q.i < Q.list.length - 1 && !G.over()) { Q.i++; renderQ(); } else finishQuiz(); };
+$("#b-hint").onclick = () => { const { q } = Q.list[Q.i]; $("#q-hint").textContent = "💡 " + q.h; $("#q-hint").style.display = "block"; $("#b-hint").disabled = true; };
+$("#b-read").onclick = () => { const { q, order } = Q.list[Q.i]; speak(q.q + ". Choices: " + order.map(k => q.c[k]).join(". ")); };
+let quitAt = 0;
+$("#b-quit").onclick = () => { if (Date.now() - quitAt < 3000) { quitAt = 0; G.stop(); openMap(); } else { quitAt = Date.now(); toast("Tap 🏠 again to leave. Your answers will not be saved."); } };
+
+async function finishQuiz(){
+  if (Q.finished) return; Q.finished = true;
+  $("#q-prog").style.width = "100%"; G.stop();
+  if (Q.mode === "mock") Q.list.forEach(({ q }) => { if (!(q.id in Q.answers)) { Q.answers[q.id] = -1; Q.log.push({ q, k: -1, ok: false }); } });
+  const local = grade(Q.obj, Q.answers, S.profile.mistakes || []);
+  showResult(local, true);
+  try {
+    const r = await api("submit", { token: S.token, obj: Q.obj, answers: Q.answers });
+    S.profile = r.profile; saveSession(); showResult(r.result, false);
+  } catch(err){ $("#r-msg").textContent = "Could not save: " + err.message; }
+}
+function showResult(r, pending){
+  const review = Q.obj === "REVIEW";
+  $("#r-face").textContent = r.pct >= 80 ? "🏆" : r.pct >= 60 ? "🦉" : "💪";
+  $("#r-title").textContent = r.pct === 100 ? "Perfect!" : r.pct >= 80 ? "Amazing!" : r.pct >= 60 ? "Good work!" : "Keep practicing!";
+  $("#r-stars").style.display = (review || Q.mode === "mock") ? "none" : "block";
+  $("#r-extra").innerHTML = Q.mode === "mock" ? mockReport(r) : esc(G.extra());
+  $("#r-stars").innerHTML = [0, 1, 2].map(i => `<span class="${i < r.stars ? "" : "off"}">⭐</span>`).join("");
+  $("#r-score").textContent = r.correct + " / " + r.total;
+  $("#r-xp").textContent = r.xp; $("#r-coins").textContent = r.coins;
+  $("#r-msg").style.color = pending ? "#7a5a2a" : "var(--good)";
+  $("#r-msg").textContent = pending ? "Saving…" : "Saved ✔";
+  $("#r-review").style.display = "none";
+  $("#r-review").innerHTML = Q.log.map(x => `<div class="${x.ok ? "" : "w"}">${x.ok ? "✅" : "❌"} ${esc(x.q.q)}<br><small>Your answer: <b>${x.k < 0 ? "(no answer)" : esc(x.q.c[x.k])}</b>${x.ok ? "" : " · Correct: <b>" + esc(x.q.c[x.q.a]) + "</b>"}</small></div>`).join("");
+  if (pending) { show("#s-result"); if (r.pct >= 80) { SND.win(); burst(24); } }
+}
+function mockReport(r){
+  const by = {}; Q.log.forEach(x => { const w = OBJ[x.q.obj].world; by[w] = by[w] || [0, 0]; by[w][1]++; if (x.ok) by[w][0]++; });
+  const lv = r.pct >= 85 ? ["Advanced 🏆", "#22b866"] : r.pct >= 65 ? ["Proficient ✅", "#1fa7e0"] : r.pct >= 50 ? ["Basic 🙂", "#ffb020"] : ["Needs more practice 💪", "#ef4b4b"];
+  return `<div>Your score: ${r.pct}%</div><span class="lvl" style="background:${lv[1]}">${lv[0]}</span><div class="report">` +
+    DATA.worlds.filter(w => by[w.id]).map(w => { const [c, n] = by[w.id], pc = Math.round(c * 100 / n); return `<div><span>${w.icon} ${esc(w.name)}</span><span style="color:${pc >= 80 ? "var(--good)" : pc >= 50 ? "#c78400" : "var(--bad)"}">${c} / ${n}</span></div>`; }).join("") + "</div>";
+}
+$("#b-rev").onclick = () => { const r = $("#r-review"); r.style.display = r.style.display === "block" ? "none" : "block"; };
+$("#b-again").onclick = () => startQuiz(Q.obj, Q.mode);
+$("#b-map").onclick = openMap;
+$("#b-mist").onclick = () => startQuiz("REVIEW");
+$("#b-mock").onclick = () => $("#mod-mock").classList.add("on");
+$("#b-mock-go").onclick = () => { $("#mod-mock").classList.remove("on"); startQuiz("MOCK", "mock"); };
+
+/* ---------- shop ---------- */
+let shopTab = "avatar";
+function renderShop(){
+  const p = S.profile, mine = itemsOf(p);
+  $("#shop-coins").textContent = p.coins;
+  $$("[data-shop]").forEach(b => b.classList.toggle("ghost", b.dataset.shop !== shopTab));
+  $("#shop-grid").innerHTML = ITEMS.filter(i => i.type === shopTab).map(i => {
+    const owned = i.price === 0 || mine.owned.indexOf(i.id) > -1, on = mine[i.type] === i.id;
+    const label = on ? "✔ Using" : owned ? "Use" : "🪙 " + i.price;
+    return `<button class="item${owned ? " owned" : ""}${on ? " on" : ""}${!owned && p.coins < i.price ? " cant" : ""}" data-item="${i.id}"><span class="ic">${i.icon}</span><b>${esc(i.name)}</b><small>${label}</small></button>`;
+  }).join("");
+  $$("[data-item]").forEach(b => b.onclick = async () => {
+    const it = ITEM[b.dataset.item], mine2 = itemsOf(S.profile), owned = it.price === 0 || mine2.owned.indexOf(it.id) > -1;
+    if (mine2[it.type] === it.id) return;
+    $("#m-shop").textContent = ""; $("#shop-grid").classList.add("loading");
+    try { const r = await api(owned ? "equip" : "buy", { token: S.token, item: it.id }); S.profile = r.profile; saveSession(); if (!owned) { SND.win(); burst(10); toast("You got the " + it.name + "! 🎉"); } else SND.tap(); }
+    catch(err){ $("#m-shop").textContent = err.message; SND.no(); }
+    $("#shop-grid").classList.remove("loading"); renderShop(); openMap(); $("#mod-shop").classList.add("on");
+  });
+}
+$$("[data-shop]").forEach(b => b.onclick = () => { shopTab = b.dataset.shop; renderShop(); });
+$("#b-shop").onclick = () => { renderShop(); $("#mod-shop").classList.add("on"); };
+
+/* ---------- certificates ---------- */
+function certHTML(title, line, stars){
+  const d = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  return `<div class="cert" id="cert-box"><div style="font-weight:700">${esc(CFG.SCHOOL_NAME || "")} · ${esc(CFG.DEPARTMENT || "")}</div><div class="seal">🏅</div><h3>Certificate of Achievement</h3><div>This certificate is proudly given to</div><div class="nm">${esc(S.profile.name)}</div><div>${S.profile.cls ? "Class " + esc(S.profile.cls) : ""}</div><p style="font-size:1.1rem;font-weight:700">${line}</p><div style="font-size:1.6rem">${stars}</div><div style="margin-top:10px">${esc(CFG.APP_TITLE || "")} – ${esc(CFG.APP_SUBTITLE || "")} · ${d}</div></div>`;
+}
+function openCertList(){
+  const p = S.profile, won = DATA.worlds.filter(w => p.best["BOSS-" + w.id] && p.best["BOSS-" + w.id].stars >= 1);
+  let h = "<h2 style='margin-top:0'>🎓 My certificates</h2><p style='font-weight:600'>Beat the boss of a world to earn its certificate. Beat all 4 bosses to become the Grand Champion!</p><div class='certlist'>";
+  h += DATA.worlds.map(w => { const ok = won.indexOf(w) > -1; return `<button class="level${ok ? "" : " locked"}" data-cert="${w.id}"><span class="num" style="background:${w.color}">${ok ? "🎓" : "🔒"}</span><span class="t">${esc(w.name)}<br><small>Beat ${esc(w.boss.name)} ${w.boss.icon}</small></span></button>`; }).join("");
+  const all = won.length === DATA.worlds.length;
+  h += `<button class="level${all ? "" : " locked"}" data-cert="ALL"><span class="num" style="background:#c9a227">${all ? "👑" : "🔒"}</span><span class="t">Grand Champion<br><small>Beat all 4 bosses</small></span></button></div>`;
+  $("#cert-view").innerHTML = h; $("#cert-actions").innerHTML = "";
+  $$("[data-cert]").forEach(b => b.onclick = () => {
+    const id = b.dataset.cert;
+    if (b.classList.contains("locked")) { toast(id === "ALL" ? "Beat all 4 bosses first!" : "Beat the boss of this world first!"); SND.no(); return; }
+    if (id === "ALL") $("#cert-view").innerHTML = certHTML("", "for beating all four bosses and becoming a <b>Nafes Math Grand Champion</b> 👑", "⭐".repeat(Math.min(15, p.stars)));
+    else { const w = WORLD[id], st = p.best["BOSS-" + id].stars; $("#cert-view").innerHTML = certHTML("", `for completing <b>${esc(w.name)}</b> ${w.icon} and defeating <b>${esc(w.boss.name)}</b> ${w.boss.icon}`, "⭐".repeat(st) + "☆".repeat(3 - st)); }
+    $("#cert-actions").innerHTML = "<button class='btn big green' id='b-print'>🖨️ Print / Save as PDF</button><button class='link' id='b-certback'>← All certificates</button>";
+    $("#b-print").onclick = () => { try { window.print(); } catch(e){ toast("Printing is not available here. Take a screenshot instead."); } };
+    $("#b-certback").onclick = openCertList; burst(16); SND.win();
+  });
+}
+$("#b-cert").onclick = () => { openCertList(); $("#mod-cert").classList.add("on"); };
+function burst(n){ const e = ["⭐", "🎉", "✨", "🪙", "🎈"]; for (let i = 0; i < n; i++) { const s = document.createElement("div"); s.className = "confetti"; s.textContent = e[i % e.length]; s.style.left = Math.random() * 100 + "vw"; s.style.animationDuration = 1.6 + Math.random() * 1.6 + "s"; document.body.appendChild(s); setTimeout(() => s.remove(), 3400); } }
+
+/* ---------- leaderboard ---------- */
+$("#b-top").onclick = async () => {
+  $("#mod-top").classList.add("on"); $("#top-list").textContent = "Loading…";
+  try { const r = await api("leaderboard", { token: S.token }); const medals = ["🥇", "🥈", "🥉", "4", "5"];
+    $("#top-list").innerHTML = r.top.length ? r.top.map((s, i) => `<div class="rank"><b>${medals[i]}</b><span>${s.items && s.items.avatar && ITEM[s.items.avatar] ? ITEM[s.items.avatar].icon + " " : ""}${esc(s.name)}<br><small>${esc(s.cls || "")}</small></span>⭐ ${s.stars} · ⚡ ${s.xp}</div>`).join("") : "No players yet.";
+  } catch(err){ $("#top-list").textContent = err.message; }
+};
+$$("[data-close]").forEach(b => b.onclick = () => b.closest(".modal").classList.remove("on"));
+
+/* ---------- teacher ---------- */
+$("#b-teacher").onclick = () => { $("#mod-teacher").classList.add("on"); $("#t-pass").focus(); };
+$("#f-teacher").onsubmit = async e => {
+  e.preventDefault(); $("#m-teacher").textContent = "";
+  try { const r = await api("teacherLogin", { pass: $("#t-pass").value }); S.tToken = r.token; $("#t-pass").value = ""; $("#mod-teacher").classList.remove("on"); loadTeacher(); }
+  catch(err){ $("#m-teacher").textContent = err.message; }
+};
+let TD = null;
+async function loadTeacher(){
+  show("#s-teacher"); $("#t-table").innerHTML = "<tr><td>Loading…</td></tr>";
+  try { TD = await api("teacherData", { token: S.tToken });
+    const sel = $("#t-cls"), cur = sel.value; sel.innerHTML = "<option value=''>All classes</option>";
+    Array.from(new Set(TD.students.map(s => s.cls).filter(Boolean))).sort().forEach(c => { const o = document.createElement("option"); o.value = o.textContent = c; sel.appendChild(o); });
+    sel.value = cur; if (TD.sheetUrl) { $("#b-sheet").href = TD.sheetUrl; $("#b-sheet").style.display = "inline-flex"; }
+    renderTeacher();
+  } catch(err){ $("#t-table").innerHTML = "<tr><td>" + esc(err.message) + "</td></tr>"; }
+}
+const cellClass = p => p == null ? "c-n" : p >= 80 ? "c-g" : p >= 50 ? "c-y" : "c-r";
+function renderTeacher(){
+  const cls = $("#t-cls").value, list = TD.students.filter(s => !cls || s.cls === cls).sort((a, b) => (a.cls || "").localeCompare(b.cls || "") || a.name.localeCompare(b.name));
+  const objs = DATA.objectives;
+  const tried = list.filter(s => Object.keys(s.best || {}).length).length;
+  let sum = 0, cnt = 0; list.forEach(s => objs.forEach(o => { const b = s.best[o.id]; if (b) { sum += b.pct; cnt++; } }));
+  const mastered = objs.map(o => list.length ? Math.round(list.filter(s => s.best[o.id] && s.best[o.id].pct >= 80).length * 100 / list.length) : 0);
+  const weakest = objs.map((o, i) => [o, mastered[i]]).sort((a, b) => a[1] - b[1])[0];
+  $("#t-kpis").innerHTML = `<div class="kpi"><b>${list.length}</b>Students</div><div class="kpi"><b>${tried}</b>Played at least once</div><div class="kpi"><b>${cnt ? Math.round(sum / cnt) : 0}%</b>Average score</div><div class="kpi"><b style="font-size:1.1rem">${weakest ? esc(weakest[0].title) : "-"}</b>Needs most support</div>`;
+  $("#t-bars").innerHTML = objs.map((o, i) => { const p = mastered[i], c = p >= 80 ? "var(--good)" : p >= 50 ? "var(--mid)" : "var(--bad)"; return `<div class="objbar" title="${esc(o.outcome)}"><span class="lab">${i + 1}. ${esc(o.title)}</span><span class="track"><i style="width:${p}%;background:${c}"></i></span><span class="pc">${p}%</span></div>`; }).join("");
+  let h = "<tr><th class='name'>Student</th><th>Class</th><th>⚡ XP</th><th>⭐</th>" + objs.map((o, i) => `<th title="${esc(o.outcome)}">${i + 1}<br><small>${o.id}</small></th>`).join("") + "<th>📝 Test</th><th>Mistakes</th><th></th></tr>";
+  h += list.map((s, si) => "<tr><td class='name'>" + esc(s.name) + "</td><td>" + esc(s.cls || "") + "</td><td>" + s.xp + "</td><td>" + s.stars + "</td>" + objs.map(o => { const b = s.best[o.id]; return `<td class="${cellClass(b ? b.pct : null)}">${b ? b.pct + "%" : "–"}</td>`; }).join("") + (s.best.MOCK ? `<td class="${cellClass(s.best.MOCK.pct)}"><b>${s.best.MOCK.pct}%</b></td>` : "<td class='c-n'>–</td>") + "<td>" + (s.mistakes || []).length + "</td><td><button class='btn sm ghost' data-reset='" + si + "'>🔑</button></td></tr>").join("");
+  if (!list.length) h += "<tr><td class='name' colspan='" + (objs.length + 7) + "'>No students yet.</td></tr>";
+  $("#t-table").innerHTML = h;
+  $$("[data-reset]").forEach(b => b.onclick = () => { const s = list[b.dataset.reset]; $("#reset-who").textContent = s.name + " (" + (s.cls || "") + ")"; $("#f-reset").dataset.name = s.name; $("#reset-pass").value = ""; $("#m-reset").textContent = ""; $("#mod-reset").classList.add("on"); });
+  TD._view = list;
+}
+$("#f-reset").onsubmit = async e => {
+  e.preventDefault();
+  try { await api("resetPassword", { token: S.tToken, name: $("#f-reset").dataset.name, newPass: $("#reset-pass").value }); $("#mod-reset").classList.remove("on"); toast("Password changed ✔"); }
+  catch(err){ $("#m-reset").textContent = err.message; }
+};
+$("#t-cls").onchange = renderTeacher;
+$("#b-trefresh").onclick = loadTeacher;
+$("#b-texit").onclick = () => { S.tToken = null; show(S.profile ? "#s-map" : "#s-login"); };
+$("#b-csv").onclick = () => {
+  if (!TD) return; const objs = DATA.objectives;
+  const rows = [["Student", "Class", "XP", "Stars"].concat(objs.map(o => o.id + " " + o.title), ["Practice test %", "Mistakes"])];
+  TD._view.forEach(s => rows.push([s.name, s.cls || "", s.xp, s.stars].concat(objs.map(o => s.best[o.id] ? s.best[o.id].pct : ""), [s.best.MOCK ? s.best.MOCK.pct : "", (s.mistakes || []).length])));
+  const csv = "\uFEFF" + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "nafes-math-g3-results.csv"; a.click();
+};
+
+/* ---------- full screen ---------- */
+$("#b-fs2").onclick = () => $("#b-fs").click();
+$("#b-fs").onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") $$(".modal.on").forEach(m => m.classList.remove("on")); });
+
+/* ---------- restore session ---------- */
+try { const s = JSON.parse(sessionStorage.getItem("nmq_s")); if (s && s.token && s.profile) { S.token = s.token; S.profile = s.profile; openMap(); } } catch(e){}
+})();
+</script>
+</body>
+</html>
