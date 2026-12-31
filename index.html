@@ -571,13 +571,13 @@ $("#f-login").onsubmit = async e => {
   if (name.length < 2) return msg.textContent = "Please write your name.";
   if (pass.length < 4) return msg.textContent = "Password must be at least 4 letters or numbers.";
   if (mode === "new" && pass !== $("#l-pass2").value) return msg.textContent = "The two passwords are not the same.";
-  const f = $("#f-login"); f.classList.add("loading");
+  const f = $("#f-login"); if (f.classList.contains("loading")) return; f.classList.add("loading"); const goBtn = $("#b-go"); goBtn.textContent = "Loading… ⏳";
   try {
     const r = await api(mode === "new" ? "register" : "login", { name, pass, cls: $("#l-cls").value });
     S.token = r.token; S.profile = r.profile; saveSession(); SND.win(); openMap();
     $("#l-pass").value = $("#l-pass2").value = "";
   } catch(err){ msg.textContent = err.message; SND.no(); }
-  f.classList.remove("loading");
+  f.classList.remove("loading"); goBtn.textContent = "Let's go! 🚀";
 };
 $("#b-logout").onclick = () => { S.token = S.profile = null; try { sessionStorage.removeItem("nmq_s"); } catch(e){} show("#s-login"); };
 
@@ -934,9 +934,16 @@ $$("[data-close]").forEach(b => b.onclick = () => b.closest(".modal").classList.
 /* ---------- teacher ---------- */
 $("#b-teacher").onclick = () => { $("#mod-teacher").classList.add("on"); $("#t-pass").focus(); };
 $("#f-teacher").onsubmit = async e => {
-  e.preventDefault(); $("#m-teacher").textContent = "";
-  try { const r = await api("teacherLogin", { user: $("#t-user").value.trim(), pass: $("#t-pass").value }); S.tToken = r.token; S.staff = r.staff || null; $("#t-pass").value = ""; $("#mod-teacher").classList.remove("on"); loadTeacher(); }
-  catch(err){ $("#m-teacher").textContent = err.message; }
+  e.preventDefault();
+  const f = $("#f-teacher"), btn = f.querySelector("button[type=submit]"), msg = $("#m-teacher");
+  if (f.classList.contains("loading")) return;
+  msg.style.color = ""; msg.textContent = "";
+  if (!$("#t-pass").value) { msg.textContent = "Please type your password."; return; }
+  f.classList.add("loading"); btn.textContent = "Checking… ⏳";
+  const slow = setTimeout(() => { msg.style.color = "#7a5a2a"; msg.textContent = "Still connecting to the server, please wait…"; }, 4000);
+  try { const r = await api("teacherLogin", { user: $("#t-user").value.trim(), pass: $("#t-pass").value }); S.tToken = r.token; S.staff = r.staff || null; $("#t-pass").value = ""; msg.textContent = ""; $("#mod-teacher").classList.remove("on"); loadTeacher(); }
+  catch(err){ msg.style.color = ""; msg.textContent = err.message; SND.no(); }
+  clearTimeout(slow); f.classList.remove("loading"); btn.textContent = "Open dashboard";
 };
 let TD = null;
 async function loadTeacher(){
@@ -967,8 +974,10 @@ function renderTeacher(){
 }
 $("#f-reset").onsubmit = async e => {
   e.preventDefault();
-  try { await api("resetPassword", { token: S.tToken, name: $("#f-reset").dataset.name, newPass: $("#reset-pass").value }); $("#mod-reset").classList.remove("on"); toast("Password changed ✔"); }
+  const f = $("#f-reset"); if (f.classList.contains("loading")) return; f.classList.add("loading");
+  try { await api("resetPassword", { token: S.tToken, name: f.dataset.name, newPass: $("#reset-pass").value }); $("#mod-reset").classList.remove("on"); toast("Password changed ✔"); }
   catch(err){ $("#m-reset").textContent = err.message; }
+  f.classList.remove("loading");
 };
 $("#t-cls").onchange = renderTeacher;
 $("#b-trefresh").onclick = loadTeacher;
